@@ -253,6 +253,8 @@ export interface Settings {
   preV2SnapshotAt?: number
   /** v2.1: iconos anatómicos aplicados a las rutinas del plan */
   routineIconsV2At?: number
+  /** v3.1: «Aductor en máquina» pasado a libras (la máquina es de libras) */
+  adductorLbAt?: number
 }
 
 /** v2: copia interna de todos los datos (tabla `snapshots`). */

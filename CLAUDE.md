@@ -67,5 +67,6 @@ Vite + React + TypeScript estricto · Tailwind CSS v4 (tokens de DESIGN.md en `s
 
 - v2 (CAMBIOS-V2): terminada.
 - v3 (CAMBIOS-V3): terminada. Versión 3.0.0: arreglo del teclado, sin RIR, cardio y rediseño «Cuaderno».
+- v3.1.0 (13 dic 2026): fotos (galería con todas en Estadísticas › Cuerpo, visor a pantalla completa `components/ui/PhotoViewer.tsx` con pellizco, doble toque y deslizar; cada foto se guarda por separado y, si no se puede comprimir, se guarda la original); serie anterior y «Sube peso» de la misma rutina (`domain/sameRoutine.ts`, si no hay, de cualquiera); «Aductor en máquina» en libras (cambio de un solo uso `applyAdductorLb`, `settings.adductorLbAt`); CSP en el HTML publicado (plugin `forja-csp` de `vite.config.ts`: si se añade un script en línea o un recurso externo, revisarla).
 
 Formato de copia: `src/domain/backup.ts` (`BACKUP_VERSION` = 3, acepta 1 y 2); si cambia el esquema de Dexie, subir la versión de copia y aceptar las anteriores al importar.

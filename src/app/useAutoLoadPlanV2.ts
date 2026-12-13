@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { applyAnatomyIcons, loadPlanV2 } from '@/db/planV2'
+import { applyAdductorLb, applyAnatomyIcons, loadPlanV2 } from '@/db/planV2'
 import type { Settings } from '@/db/schema'
 import { toast } from '@/stores/ui'
 
@@ -30,5 +30,18 @@ export function useAnatomyIconsUpdate(settings: Settings | undefined): void {
   const pending = !!settings?.planV2LoadedAt && !settings.routineIconsV2At
   useEffect(() => {
     if (pending) void applyAnatomyIcons().catch(() => undefined)
+  }, [pending])
+}
+
+/** Pasa una vez «Aductor en máquina» a libras (con lo ya apuntado convertido). */
+export function useAdductorLbUpdate(settings: Settings | undefined): void {
+  const pending = !!settings?.onboarded && !settings.adductorLbAt
+  useEffect(() => {
+    if (!pending) return
+    void applyAdductorLb()
+      .then((n) => {
+        if (n > 0) toast('Aductor en máquina ahora va en libras')
+      })
+      .catch(() => undefined)
   }, [pending])
 }

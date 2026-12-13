@@ -48,6 +48,11 @@ export function longDate(date: LocalDate): string {
   return format(parseLocalDate(date), "EEEE, d 'de' MMMM", { locale: es })
 }
 
+/** "1 nov 2026" (para pies de foto) */
+export function shortDate(date: LocalDate): string {
+  return format(parseLocalDate(date), 'd MMM yyyy', { locale: es }).replace('.', '')
+}
+
 /** Saludo según la hora del día. */
 export function greeting(now: Date = new Date()): string {
   const h = now.getHours()

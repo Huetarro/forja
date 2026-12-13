@@ -6,6 +6,7 @@ import { byOrder, nextOrder } from '@/domain/ordering'
 import { normalize } from '@/domain/supersets'
 import type { StructureItem } from '@/domain/routineDiff'
 import type { HistorySession } from '@/domain/progressionRules'
+import { preferSameRoutine } from '@/domain/sameRoutine'
 import { DEFAULT_EXTRAS, hasExtras } from '@/domain/setTypes'
 import { plannedSets, plannedTypes, type PlannedSet } from '@/domain/workoutPlan'
 import { activeSeconds, isPaused } from '@/domain/timer'
@@ -87,14 +88,18 @@ export function useHistoryFor(
     const m = new Map<string, Array<HistorySession<WorkoutSet>>>()
     if (!workout) return m
     for (const exId of new Set(exerciseIds)) {
-      const prev = await previousSessions(exId, workout.id, workout.startedAt)
+      // Serie anterior y «Sube peso»: la última vez en ESTA rutina (si la hay)
+      const prev = preferSameRoutine(
+        await previousSessions(exId, workout.id, workout.startedAt),
+        workout,
+      )
       m.set(
         exId,
         prev.map((p) => ({ sets: p.sets, deload: p.workout.deload === true })),
       )
     }
     return m
-  }, [workout?.id, workout?.startedAt, key])
+  }, [workout?.id, workout?.startedAt, workout?.routineId, workout?.routineName, key])
 }
 
 /* ---------- Empezar ---------- */

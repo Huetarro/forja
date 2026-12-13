@@ -18,6 +18,8 @@ function blobToDataUrl(blob: Blob): Promise<string> {
 }
 
 async function dataUrlToBlob(url: string): Promise<Blob> {
+  // Solo imágenes incrustadas: una copia manipulada no puede hacer que la app pida nada a internet
+  if (!url.startsWith('data:image/')) throw new Error('Foto no válida en la copia')
   return (await fetch(url)).blob()
 }
 

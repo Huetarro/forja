@@ -7,7 +7,8 @@
  */
 import { todayLocal } from '@/domain/dates'
 import { nextOrder } from '@/domain/ordering'
-import { findExercise, type LibraryEntry } from '@/domain/planMatch'
+import { findExercise, normalizeName, type LibraryEntry } from '@/domain/planMatch'
+import { LB_TO_KG, type WeightUnit } from '@/domain/units'
 import { db, newId } from './db'
 import { DEFAULT_STRETCHES } from './plan'
 import {
@@ -31,6 +32,8 @@ interface PlanExercise {
   unilateral?: boolean
   metric?: ExerciseMetric
   optionalLoad?: boolean
+  /** unidad de la máquina (por defecto, kg) */
+  unit?: WeightUnit
 }
 
 /** Biblioteca del plan: ejercicios compartidos entre días = una sola entrada. */
@@ -143,6 +146,7 @@ const EX = {
     name: 'Aductor en máquina',
     primary: 'Aductores',
     equipment: 'Máquina',
+    unit: 'lb',
   },
   gemelo: {
     name: 'Gemelo',
@@ -384,7 +388,7 @@ export async function loadPlanV2(): Promise<LoadPlanResult> {
           secondaryMuscles: def.secondary ?? [],
           equipment: def.equipment,
           unilateral: def.unilateral ?? false,
-          unit: 'kg',
+          unit: def.unit ?? 'kg',
           fixedNotes: '',
           ...(def.metric ? { metric: def.metric } : {}),
           ...(def.optionalLoad ? { optionalLoad: true } : {}),
@@ -491,4 +495,39 @@ export async function applyAnatomyIcons(): Promise<number> {
     await db.settings.put({ ...settings, id: 'app', routineIconsV2At: Date.now() })
     return changed
   })
+}
+
+/**
+ * Cambio de un solo uso: «Aductor en máquina» pasa a libras, porque la máquina es de
+ * libras y Dani convertía a mano. Los pesos ya apuntados (en kg) se convierten a libras
+ * redondeando a la libra entera, como en la máquina. Idempotente: se marca en Settings
+ * (`adductorLbAt`). Devuelve cuántas series convirtió.
+ */
+export async function applyAdductorLb(): Promise<number> {
+  return db.transaction(
+    'rw',
+    [db.settings, db.exercises, db.workoutExercises, db.workoutSets],
+    async () => {
+      const settings: Settings = (await db.settings.get('app')) ?? DEFAULT_SETTINGS
+      if (settings.adductorLbAt) return 0
+      const target = normalizeName(EX.aductor.name)
+      const toLb = (w: number | null) => (w === null ? null : Math.round(w / LB_TO_KG))
+      let converted = 0
+      for (const ex of await db.exercises.toArray()) {
+        if (normalizeName(ex.name) !== target || ex.unit === 'lb') continue
+        for (const we of await db.workoutExercises.where('exerciseId').equals(ex.id).toArray()) {
+          for (const s of await db.workoutSets.where('workoutExerciseId').equals(we.id).toArray()) {
+            await db.workoutSets.update(s.id, {
+              weight: toLb(s.weight),
+              drops: s.drops.map((d) => ({ ...d, weight: toLb(d.weight) })),
+            })
+            converted++
+          }
+        }
+        await db.exercises.update(ex.id, { unit: 'lb' })
+      }
+      await db.settings.put({ ...settings, id: 'app', adductorLbAt: Date.now() })
+      return converted
+    },
+  )
 }

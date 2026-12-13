@@ -79,3 +79,48 @@ test('día de descanso y mapa de calor', async ({ page }) => {
   await page.getByRole('dialog').getByRole('button', { name: 'Hecho' }).click()
   await expect(page.getByRole('gridcell', { name: /descanso/ })).toHaveCount(1)
 })
+
+test('fotos: se guardan todas, se ven en Cuerpo y se amplían', async ({ page }) => {
+  await onboard(page)
+  // Estadísticas solo enseña sus pestañas cuando hay algún entreno
+  await page.getByRole('link', { name: 'Ajustes' }).click()
+  await page.getByRole('button', { name: 'Cargar datos de ejemplo' }).click()
+  await expect(page.getByRole('button', { name: 'Borrar datos de ejemplo' })).toBeVisible()
+  await page.getByRole('link', { name: 'Calendario' }).click()
+  const today = new Date()
+  await page
+    .getByRole('gridcell', { name: new RegExp(`^\\p{L}+ ${today.getDate()}(,|$)`, 'u') })
+    .filter({ hasNot: page.locator('.opacity-35') })
+    .first()
+    .click()
+  const sheet = page.getByRole('dialog')
+  const png = await makePng()
+  await sheet.getByLabel('Elegir fotos').setInputFiles([
+    { name: 'a.png', mimeType: 'image/png', buffer: png },
+    { name: 'b.png', mimeType: 'image/png', buffer: png },
+    { name: 'c.png', mimeType: 'image/png', buffer: png },
+  ])
+  await expect(page.getByText('3 fotos añadidas')).toBeVisible()
+  await expect(sheet.getByRole('button', { name: 'Ampliar foto' })).toHaveCount(3)
+
+  // Desde el día: tocar una foto la abre en grande; cerrar vuelve a la hoja
+  await sheet.getByRole('button', { name: 'Ampliar foto' }).nth(1).click()
+  const viewer = page.getByRole('dialog', { name: /^Foto del/ })
+  await expect(viewer.getByText('2 de 3')).toBeVisible()
+  await viewer.getByRole('button', { name: 'Cerrar foto' }).click()
+  await expect(viewer).toHaveCount(0)
+  await sheet.getByRole('button', { name: 'Hecho' }).click()
+
+  // Estadísticas → Cuerpo: galería con todas y visor con paso de foto
+  await page.getByRole('link', { name: 'Estadísticas' }).click()
+  await page.getByRole('tab', { name: 'Cuerpo' }).click()
+  await expect(page.getByText('Todas las fotos (3)')).toBeVisible()
+  const gallery = page.getByRole('button', { name: /^Ampliar la foto del/ })
+  await expect(gallery).toHaveCount(5) // 2 del comparador + 3 de la galería
+  await gallery.nth(2).click()
+  await expect(viewer.getByText('1 de 3')).toBeVisible()
+  await viewer.getByRole('button', { name: 'Foto siguiente' }).click()
+  await expect(viewer.getByText('2 de 3')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(viewer).toHaveCount(0)
+})

@@ -1,8 +1,9 @@
-import { Fragment, useRef } from 'react'
+import { Fragment, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Camera, ChevronRight, Dumbbell, Footprints, HeartPulse, X } from 'lucide-react'
 import { BlobImage } from '@/components/ui/BlobImage'
 import { BottomSheet } from '@/components/ui/BottomSheet'
+import { PhotoViewer } from '@/components/ui/PhotoViewer'
 import { Group, Row, Switch, TextArea } from '@/components/ui/Form'
 import {
   addPhoto,
@@ -41,16 +42,25 @@ function DayContent({ date }: { date: LocalDate }) {
   const range = useRangeData(date, date)
   const photos = usePhotos(date)
   const fileRef = useRef<HTMLInputElement>(null)
+  const [viewing, setViewing] = useState<number | null>(null)
   if (!log || !supplements || !range || !photos) return null
 
-  const onFiles = async (files: FileList | null) => {
-    if (!files) return
-    try {
-      for (const f of Array.from(files)) await addPhoto(date, f)
-      toast(files.length === 1 ? 'Foto añadida' : 'Fotos añadidas')
-    } catch {
-      toast('No se pudo guardar la foto')
+  /** Guarda cada foto por separado: si una falla, las demás se guardan igual. */
+  const onFiles = async (files: File[]) => {
+    if (files.length === 0) return
+    let failed = 0
+    for (const f of files) {
+      try {
+        await addPhoto(date, f)
+      } catch {
+        failed++
+      }
     }
+    const ok = files.length - failed
+    if (failed === 0) toast(ok === 1 ? 'Foto añadida' : `${ok} fotos añadidas`)
+    else if (ok === 0)
+      toast(failed === 1 ? 'No se pudo guardar la foto' : 'No se pudo guardar ninguna foto')
+    else toast(`${ok} fotos añadidas; ${failed} no se pudieron guardar`)
   }
 
   return (
@@ -158,11 +168,18 @@ function DayContent({ date }: { date: LocalDate }) {
         <div className="grid grid-cols-3 gap-2">
           {photos.map((p) => (
             <div key={p.id} className="relative aspect-[3/4] overflow-hidden rounded-md bg-fill">
-              <BlobImage
-                blob={p.image}
-                alt={`Foto del ${longDate(date)}`}
-                className="size-full object-cover"
-              />
+              <button
+                type="button"
+                onClick={() => setViewing(photos.indexOf(p))}
+                aria-label="Ampliar foto"
+                className="block size-full"
+              >
+                <BlobImage
+                  blob={p.image}
+                  alt={`Foto del ${longDate(date)}`}
+                  className="size-full object-cover"
+                />
+              </button>
               <button
                 type="button"
                 onClick={async () => {
@@ -193,9 +210,17 @@ function DayContent({ date }: { date: LocalDate }) {
           hidden
           aria-label="Elegir fotos"
           onChange={(e) => {
-            void onFiles(e.target.files)
+            // Copia la lista antes de vaciar el campo (vaciarlo también vacía la lista)
+            const files = Array.from(e.target.files ?? [])
             e.target.value = ''
+            void onFiles(files)
           }}
+        />
+        <PhotoViewer
+          photos={photos}
+          index={viewing}
+          onIndexChange={setViewing}
+          onClose={() => setViewing(null)}
         />
       </section>
 

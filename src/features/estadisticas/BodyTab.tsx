@@ -2,10 +2,11 @@ import { useState } from 'react'
 import { Camera } from 'lucide-react'
 import { GYM } from '@/components/charts/chartTheme'
 import { BlobImage } from '@/components/ui/BlobImage'
+import { PhotoViewer } from '@/components/ui/PhotoViewer'
 import { Select } from '@/components/ui/Select'
 import { usePhotos } from '@/db/days'
 import type { TrainingData } from '@/db/stats'
-import { capitalize, longDate } from '@/domain/dates'
+import { capitalize, longDate, shortDate } from '@/domain/dates'
 import { inRange, movingAverage7, type RangeBounds } from '@/domain/stats'
 import { formatNumber } from '@/domain/units'
 import { LinesCard } from './charts'
@@ -55,24 +56,30 @@ export default function BodyTab({ data, bounds }: { data: TrainingData; bounds: 
       )}
 
       <SectionTitle>Fotos de progreso</SectionTitle>
-      <PhotoCompare />
+      <ProgressPhotos />
     </div>
   )
 }
 
-/** Comparador de fotos: dos fechas lado a lado. */
-function PhotoCompare() {
+/** Fotos de progreso: comparador de dos fechas y galería con todas las fotos. */
+function ProgressPhotos() {
   const photos = usePhotos()
   const [a, setA] = useState<string | null>(null)
   const [b, setB] = useState<string | null>(null)
+  const [open, setOpen] = useState<{ list: 'all' | 'newest'; index: number } | null>(null)
   if (!photos) return null
   if (photos.length === 0)
     return (
       <div className="flex items-center gap-3 rounded-card bg-card px-4 py-4 text-subhead text-ink-2">
         <Camera size={20} className="text-accent-ink" aria-hidden />
-        Añade fotos desde el calendario (toca un día) para compararlas aquí.
+        Añade fotos desde el calendario (toca un día) para verlas y compararlas aquí.
       </div>
     )
+  // usePhotos las da de la más antigua a la más nueva; la galería va al revés
+  const newest = photos.slice().reverse()
+  const openPhoto = (id: string) =>
+    setOpen({ list: 'all', index: photos.findIndex((p) => p.id === id) })
+
   const left = photos.find((p) => p.id === a) ?? photos[0]
   const right = photos.find((p) => p.id === b) ?? photos[photos.length - 1]
   const option = (p: (typeof photos)[number]) => (
@@ -81,33 +88,74 @@ function PhotoCompare() {
     </option>
   )
   return (
-    <div className="grid grid-cols-2 gap-2">
-      {[
-        { photo: left, set: setA, label: 'Foto de la izquierda' },
-        { photo: right, set: setB, label: 'Foto de la derecha' },
-      ].map(({ photo, set, label }) => (
-        <div key={label} className="overflow-hidden rounded-card bg-card">
-          <div className="aspect-[3/4] bg-fill">
-            {photo && (
+    <div>
+      {photos.length > 1 && (
+        <div className="grid grid-cols-2 gap-2">
+          {[
+            { photo: left, set: setA, label: 'Foto de la izquierda' },
+            { photo: right, set: setB, label: 'Foto de la derecha' },
+          ].map(({ photo, set, label }) => (
+            <div key={label} className="overflow-hidden rounded-card bg-card">
+              <button
+                type="button"
+                className="block aspect-[3/4] w-full bg-fill"
+                onClick={() => photo && openPhoto(photo.id)}
+                aria-label={photo ? `Ampliar la foto del ${longDate(photo.date)}` : label}
+              >
+                {photo && (
+                  <BlobImage
+                    blob={photo.image}
+                    alt={`Foto del ${longDate(photo.date)}`}
+                    className="size-full object-cover"
+                  />
+                )}
+              </button>
+              <div className="px-1 py-1">
+                <Select
+                  aria-label={label}
+                  value={photo?.id}
+                  onChange={(e) => set(e.target.value)}
+                  className="max-w-full text-footnote"
+                >
+                  {photos.map(option)}
+                </Select>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <h3 className="mt-4 mb-2 px-1 text-footnote font-medium text-ink-2">
+        Todas las fotos ({photos.length})
+      </h3>
+      <div className="grid grid-cols-3 gap-2">
+        {newest.map((p, i) => (
+          <button
+            key={p.id}
+            type="button"
+            onClick={() => setOpen({ list: 'newest', index: i })}
+            aria-label={`Ampliar la foto del ${longDate(p.date)}`}
+            className="overflow-hidden rounded-md bg-card text-left"
+          >
+            <div className="aspect-[3/4] bg-fill">
               <BlobImage
-                blob={photo.image}
-                alt={`Foto del ${longDate(photo.date)}`}
+                blob={p.image}
+                alt={`Foto del ${longDate(p.date)}`}
+                loading="lazy"
                 className="size-full object-cover"
               />
-            )}
-          </div>
-          <div className="px-1 py-1">
-            <Select
-              aria-label={label}
-              value={photo?.id}
-              onChange={(e) => set(e.target.value)}
-              className="max-w-full text-footnote"
-            >
-              {photos.map(option)}
-            </Select>
-          </div>
-        </div>
-      ))}
+            </div>
+            <div className="truncate px-1 py-1 text-caption text-ink-2">{shortDate(p.date)}</div>
+          </button>
+        ))}
+      </div>
+
+      <PhotoViewer
+        photos={open?.list === 'newest' ? newest : photos}
+        index={open?.index ?? null}
+        onIndexChange={(index) => setOpen((o) => (o ? { ...o, index } : o))}
+        onClose={() => setOpen(null)}
+      />
     </div>
   )
 }

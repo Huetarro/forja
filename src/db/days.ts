@@ -84,17 +84,17 @@ export async function reorderSupplements(ids: string[]): Promise<void> {
 
 /** Reduce la imagen a 1600 px como máximo y la guarda en JPEG calidad 0,8. */
 export async function compressImage(file: Blob, maxSide = 1600, quality = 0.8): Promise<Blob> {
-  const bitmap = await createImageBitmap(file)
-  const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height))
-  const w = Math.round(bitmap.width * scale)
-  const h = Math.round(bitmap.height * scale)
+  const source = await decodeImage(file)
+  const scale = Math.min(1, maxSide / Math.max(source.width, source.height))
+  const w = Math.round(source.width * scale)
+  const h = Math.round(source.height * scale)
   const canvas = document.createElement('canvas')
   canvas.width = w
   canvas.height = h
   const ctx = canvas.getContext('2d')
   if (!ctx) throw new Error('Canvas no disponible')
-  ctx.drawImage(bitmap, 0, 0, w, h)
-  bitmap.close()
+  ctx.drawImage(source.image, 0, 0, w, h)
+  source.release()
   return new Promise((resolve, reject) =>
     canvas.toBlob(
       (b) => (b ? resolve(b) : reject(new Error('No se pudo comprimir'))),
@@ -104,8 +104,52 @@ export async function compressImage(file: Blob, maxSide = 1600, quality = 0.8): 
   )
 }
 
+/**
+ * Abre la imagen para dibujarla. Primero con createImageBitmap y, si el navegador no
+ * puede (algunas fotos del iPhone), con un <img>, que en Safari lee también HEIC.
+ */
+async function decodeImage(file: Blob): Promise<{
+  image: CanvasImageSource
+  width: number
+  height: number
+  release: () => void
+}> {
+  try {
+    const bitmap = await createImageBitmap(file)
+    return {
+      image: bitmap,
+      width: bitmap.width,
+      height: bitmap.height,
+      release: () => bitmap.close(),
+    }
+  } catch {
+    const url = URL.createObjectURL(file)
+    try {
+      const img = new Image()
+      img.src = url
+      await img.decode()
+      return {
+        image: img,
+        width: img.naturalWidth,
+        height: img.naturalHeight,
+        release: () => URL.revokeObjectURL(url),
+      }
+    } catch (err) {
+      URL.revokeObjectURL(url)
+      throw err
+    }
+  }
+}
+
 export async function addPhoto(date: LocalDate, file: Blob): Promise<void> {
-  const image = await compressImage(file)
+  let image: Blob
+  try {
+    image = await compressImage(file)
+  } catch {
+    // Si no se puede reducir, se guarda la original antes que perderla
+    if (!file.type.startsWith('image/')) throw new Error('No es una imagen')
+    image = file
+  }
   await db.photos.add({ id: newId(), date, image, note: '', createdAt: Date.now() })
 }
 
