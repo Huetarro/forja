@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { applyAdductorLb, applyAnatomyIcons, loadPlanV2 } from '@/db/planV2'
+import { applyPredicadorDecathlon, PREDICADOR_DECATHLON } from '@/db/predicadorDecathlon'
 import type { Settings } from '@/db/schema'
 import { toast } from '@/stores/ui'
 
@@ -41,6 +42,19 @@ export function useAdductorLbUpdate(settings: Settings | undefined): void {
     void applyAdductorLb()
       .then((n) => {
         if (n > 0) toast('Aductor en máquina ahora va en libras')
+      })
+      .catch(() => undefined)
+  }, [pending])
+}
+
+/** Separa una vez el curl predicador de Gym Sábado: es otra máquina, en otro gimnasio. */
+export function usePredicadorDecathlonUpdate(settings: Settings | undefined): void {
+  const pending = !!settings?.onboarded && !settings.predicadorDecathlonAt
+  useEffect(() => {
+    if (!pending) return
+    void applyPredicadorDecathlon()
+      .then((done) => {
+        if (done) toast(`«${PREDICADOR_DECATHLON}» ya va por separado`)
       })
       .catch(() => undefined)
   }, [pending])

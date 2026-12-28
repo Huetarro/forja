@@ -90,7 +90,7 @@ export default function WorkoutDetailPage() {
             <button
               type="button"
               onClick={() => void remove()}
-              className="flex min-h-12 w-full items-center gap-3 px-4 text-body text-danger"
+              className="flex min-h-14 w-full items-center gap-3 px-4 text-body text-danger"
             >
               <Trash2 size={20} /> Eliminar entreno
             </button>

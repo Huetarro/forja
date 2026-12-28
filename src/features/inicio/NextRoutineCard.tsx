@@ -49,7 +49,7 @@ export function TodayCard({
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <section className="rounded-card bg-card p-4" aria-label="Te toca hoy">
-      <p className="text-footnote text-ink-2">Te toca hoy</p>
+      <h2 className="text-body font-semibold">Te toca hoy</h2>
       {children}
     </section>
   )

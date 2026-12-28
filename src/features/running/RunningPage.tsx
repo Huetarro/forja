@@ -68,7 +68,7 @@ export default function RunningPage() {
 
           <section className="rounded-card bg-card p-4" aria-label={`Totales de ${year}`}>
             <h2 className="text-body font-semibold">{year}</h2>
-            <dl className="mt-2 grid grid-cols-3 gap-2">
+            <dl className="mt-2 grid grid-cols-[1fr_1fr_auto] gap-2 whitespace-nowrap">
               <Stat label="Kilómetros" value={formatNumber(totals.km, 1)} />
               <Stat label="Carreras" value={String(totals.count)} />
               <Stat label="Tiempo" value={formatDuration(totals.seconds)} />
@@ -83,7 +83,7 @@ export default function RunningPage() {
             <h2 className="mb-2 flex items-center gap-2 px-1 text-title3 font-bold">
               <Trophy size={19} className="text-ink-2" aria-hidden /> Récords
             </h2>
-            <ul className="divide-y divide-sep overflow-hidden rounded-card bg-card">
+            <ul className="lista">
               <RecordRow
                 label="Carrera más larga"
                 run={rec.longest}
@@ -137,7 +137,7 @@ export default function RunningPage() {
 
           <section>
             <h2 className="mb-2 px-1 text-title3 font-bold">Carreras</h2>
-            <ul className="divide-y divide-sep overflow-hidden rounded-card bg-card">
+            <ul className="lista">
               {runs.map((r) => (
                 <li key={r.id}>
                   <button

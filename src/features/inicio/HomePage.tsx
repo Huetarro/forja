@@ -93,7 +93,7 @@ export default function HomePage() {
 
           <BackupWarning />
 
-          <div className="divide-y divide-sep overflow-hidden rounded-card bg-card">
+          <div className="lista">
             <QuickAction icon={Plus} onClick={() => setCreating(true)}>
               Nueva rutina
             </QuickAction>

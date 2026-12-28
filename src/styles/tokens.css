@@ -31,6 +31,7 @@
   --run: #097974;
   --run-soft: rgba(9, 121, 116, 0.14);
   --cardio: #dc514d;
+  --sport: #d06203;
   --rest: #83868e;
   --warm: #896105;
   --warm-soft: rgba(174, 124, 6, 0.16);
@@ -85,7 +86,6 @@
     --line: rgba(255, 255, 255, 0.1);
     --ink: #f5f5f7;
     --ink-2: #98989d;
-    --ink-2: #98989d;
     --btn: #0071e3;
     --accent: #2997ff;
     --accent-soft: rgba(10, 132, 255, 0.24);
@@ -98,6 +98,7 @@
     --run: #0cbdb6;
     --run-soft: rgba(12, 189, 182, 0.2);
     --cardio: #f67972;
+    --sport: #f08440;
     --warm: #ebbc69;
     --warm-soft: rgba(235, 188, 105, 0.2);
     --neg: #c088ef;
@@ -150,6 +151,7 @@
   --run: #0cbdb6;
   --run-soft: rgba(12, 189, 182, 0.2);
   --cardio: #f67972;
+  --sport: #f08440;
   --warm: #ebbc69;
   --warm-soft: rgba(235, 188, 105, 0.2);
   --neg: #c088ef;
@@ -205,6 +207,7 @@
   --color-run: var(--run);
   --color-run-soft: var(--run-soft);
   --color-cardio: var(--cardio);
+  --color-sport: var(--sport);
   --color-rest: var(--rest);
   --color-warm: var(--warm);
   --color-warm-soft: var(--warm-soft);

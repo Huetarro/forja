@@ -26,7 +26,7 @@ export function ExerciseSessions({ exercise }: { exercise: Exercise }) {
   const shown = all ? sessions : sessions.slice(0, 10)
   return (
     <>
-      <ul className="divide-y divide-sep overflow-hidden rounded-card bg-card">
+      <ul className="lista">
         {shown.map(({ workout, sets }) => {
           const eff = sets.filter(isEffectiveSet)
           const rm = bestOneRm(sets)

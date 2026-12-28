@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { Pause, Play } from 'lucide-react'
 import { BottomSheet } from '@/components/ui/BottomSheet'
+import { Button } from '@/components/ui/Button'
 import { db } from '@/db/db'
 import type { WorkoutExercise, WorkoutSet } from '@/db/schema'
 import {
@@ -118,7 +119,7 @@ export default function ActiveWorkoutPage() {
   }
 
   return (
-    <div className="pt-safe min-h-dvh">
+    <div className="min-h-dvh">
       <WorkoutHeader
         name={workout.deload ? `${workout.routineName} · Descarga` : workout.routineName}
         startedAt={workout.startedAt}
@@ -151,14 +152,10 @@ export default function ActiveWorkoutPage() {
         onClose={() => setPlan(null)}
         title="Terminar entreno"
         tall
-        action={
-          <button
-            type="submit"
-            form="closing-form"
-            className="min-h-touch px-3 text-body font-semibold text-accent-ink"
-          >
-            Guardar
-          </button>
+        footer={
+          <Button type="submit" form="closing-form" size="lg" block>
+            Guardar entreno
+          </Button>
         }
       >
         <ClosingForm id="closing-form" onSubmit={(d) => void complete(d)} />
@@ -188,7 +185,7 @@ function WorkoutHeader({
   const now = useNow(1000, !paused)
   const secs = activeSeconds(startedAt, pauses, now)
   return (
-    <header className="px-safe sticky top-0 z-20 border-b border-sep bg-tabbar pt-2 pb-3 backdrop-blur-[20px] backdrop-saturate-[1.8]">
+    <header className="px-safe sticky top-0 z-20 border-b border-sep bg-tabbar pt-[calc(env(safe-area-inset-top)+8px)] pb-3 backdrop-blur-[20px] backdrop-saturate-[1.8]">
       <div className="mx-auto max-w-xl">
         <div className="flex items-end justify-between gap-3">
           <div className="min-w-0">

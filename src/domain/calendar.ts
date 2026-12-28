@@ -26,6 +26,8 @@ export function monthGrid(year: number, month: number): GridDay[][] {
 export interface DayActivity {
   workouts: number
   runs: number
+  /** deporte marcado a mano, sin entreno ni carrera apuntados */
+  sport: boolean
   rest: boolean
   allSupplements: boolean
   nutritionGood: boolean
@@ -33,7 +35,8 @@ export interface DayActivity {
 
 /** Intensidad 0-4 para el mapa de calor anual. */
 export function activityLevel(a: DayActivity): number {
-  const sport = a.workouts * 2 + a.runs * 2
+  const logged = a.workouts * 2 + a.runs * 2
+  const sport = logged === 0 && a.sport ? 2 : logged
   const habits = (a.allSupplements ? 0.5 : 0) + (a.nutritionGood ? 0.5 : 0)
   const score = sport + habits
   if (score === 0) return 0

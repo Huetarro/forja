@@ -118,7 +118,7 @@ export default function ExerciseDetailPage() {
           <button
             type="button"
             onClick={() => void toggleArchive()}
-            className="flex min-h-12 w-full items-center gap-3 px-4 text-body text-accent-ink"
+            className="flex min-h-14 w-full items-center gap-3 px-4 text-body text-accent-ink"
           >
             {exercise.archived ? <ArchiveRestore size={20} /> : <Archive size={20} />}
             {exercise.archived ? 'Restaurar ejercicio' : 'Archivar ejercicio'}
@@ -126,7 +126,7 @@ export default function ExerciseDetailPage() {
           <button
             type="button"
             onClick={() => void remove()}
-            className="flex min-h-12 w-full items-center gap-3 px-4 text-body text-danger"
+            className="flex min-h-14 w-full items-center gap-3 px-4 text-body text-danger"
           >
             <Trash2 size={20} />
             Eliminar ejercicio

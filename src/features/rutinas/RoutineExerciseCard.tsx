@@ -80,7 +80,7 @@ export function RoutineExerciseCard({
                   }
                   aria-label={`Serie ${i + 1}: ${SET_TYPE_LABEL[t]}. Toca para cambiar`}
                   className={cn(
-                    'tnum grid size-10 place-items-center rounded-full font-bold transition-colors',
+                    'tnum toque grid size-10 place-items-center rounded-full font-bold transition-colors',
                     t === 'restpause' ? 'text-footnote' : 'text-subhead',
                     SET_TYPE_CHIP[t],
                   )}
@@ -161,7 +161,7 @@ function StepButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className="grid size-10 place-items-center rounded-full bg-fill text-ink active:bg-fill-strong disabled:opacity-30"
+      className="toque grid size-10 place-items-center rounded-full bg-fill text-ink active:bg-fill-strong disabled:opacity-30"
     >
       {children}
     </button>

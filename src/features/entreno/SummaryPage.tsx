@@ -104,7 +104,7 @@ export default function SummaryPage() {
               ? 'Récord batido'
               : `${summary.records.length} récords batidos`}
           </h2>
-          <ul className="divide-y divide-sep overflow-hidden rounded-card bg-card">
+          <ul className="lista">
             {summary.records.map((r, i) => (
               <li key={i} className="flex items-center justify-between gap-3 px-4 py-3">
                 <span className="min-w-0">

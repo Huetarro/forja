@@ -13,9 +13,11 @@ export interface DayMarks extends DayActivity {
 export function marksFor(data: RangeData, date: LocalDate): DayMarks {
   const workouts = data.workouts.filter((w) => w.date === date)
   const log = data.logs.get(date)
+  const runs = data.runs.filter((r) => r.date === date).length
   return {
     workouts: workouts.length,
-    runs: data.runs.filter((r) => r.date === date).length,
+    runs,
+    sport: log?.sport === true && workouts.length === 0 && runs === 0,
     rest: log?.rest === true,
     allSupplements: allSupplementsTaken(log, data.supplements),
     nutritionGood: log?.nutrition === 'bien',

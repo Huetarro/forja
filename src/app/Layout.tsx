@@ -12,6 +12,11 @@ export function Layout() {
   }, [location.pathname])
   return (
     <div className="pt-safe min-h-dvh">
+      {/* Franja del reloj: el contenido pasa por debajo sin mezclarse con la hora */}
+      <div
+        className="fixed inset-x-0 top-0 z-10 h-[env(safe-area-inset-top)] bg-bg/80 backdrop-blur-[20px] backdrop-saturate-[1.8]"
+        aria-hidden
+      />
       <main className="px-safe mx-auto max-w-xl pb-[calc(84px+env(safe-area-inset-bottom))]">
         <motion.div
           key={location.pathname}

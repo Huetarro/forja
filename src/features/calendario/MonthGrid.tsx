@@ -52,6 +52,7 @@ export function MonthGrid({ weeks, data, today, onDay, onSwipe }: Props) {
                 m.workouts ? `${m.workouts} entreno${m.workouts > 1 ? 's' : ''}` : null,
                 m.cardio ? 'cardio' : null,
                 m.runs ? `${m.runs} carrera${m.runs > 1 ? 's' : ''}` : null,
+                m.sport ? 'deporte' : null,
                 m.rest ? 'descanso' : null,
                 m.allSupplements ? 'suplementos completos' : null,
                 m.nutritionGood ? 'alimentación bien' : null,
@@ -73,7 +74,7 @@ export function MonthGrid({ weeks, data, today, onDay, onSwipe }: Props) {
                   <span
                     className={cn(
                       'tnum grid size-7 place-items-center rounded-full text-subhead',
-                      isToday ? 'bg-accent font-bold text-on-accent' : 'font-medium',
+                      isToday ? 'bg-accent font-bold text-on-accent' : 'font-normal',
                     )}
                   >
                     {dayNum}
@@ -87,7 +88,8 @@ export function MonthGrid({ weeks, data, today, onDay, onSwipe }: Props) {
                       />
                     ))}
                     {m.runs > 0 && <span className="h-1 w-3 rounded-full bg-run" />}
-                    {m.rest && m.workouts === 0 && m.runs === 0 && (
+                    {m.sport && <span className="h-1 w-3 rounded-full bg-sport" />}
+                    {m.rest && !m.sport && m.workouts === 0 && m.runs === 0 && (
                       <span className="h-1 w-3 rounded-full bg-rest" />
                     )}
                   </span>
@@ -114,6 +116,7 @@ export function CalendarLegend() {
       label: 'Gimnasio (color de la rutina)',
     },
     { el: <span className="h-1 w-4 rounded-full bg-run" />, label: 'Running' },
+    { el: <span className="h-1 w-4 rounded-full bg-sport" />, label: 'Otro deporte' },
     { el: <span className="h-1 w-4 rounded-full bg-rest" />, label: 'Descanso' },
     { el: <span className="size-1.5 rounded-full bg-cardio" />, label: 'Cardio' },
     { el: <span className="size-1.5 rounded-full bg-success" />, label: 'Suplementos completos' },

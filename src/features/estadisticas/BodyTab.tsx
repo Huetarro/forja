@@ -71,7 +71,7 @@ function ProgressPhotos() {
   if (photos.length === 0)
     return (
       <div className="flex items-center gap-3 rounded-card bg-card px-4 py-4 text-subhead text-ink-2">
-        <Camera size={20} className="text-accent-ink" aria-hidden />
+        <Camera size={20} className="shrink-0 text-accent-ink" aria-hidden />
         Añade fotos desde el calendario (toca un día) para verlas y compararlas aquí.
       </div>
     )
@@ -125,7 +125,7 @@ function ProgressPhotos() {
         </div>
       )}
 
-      <h3 className="mt-4 mb-2 px-1 text-footnote font-medium text-ink-2">
+      <h3 className="mt-4 mb-2 px-1 text-footnote font-normal text-ink-2">
         Todas las fotos ({photos.length})
       </h3>
       <div className="grid grid-cols-3 gap-2">

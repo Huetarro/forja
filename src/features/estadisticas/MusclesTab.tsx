@@ -76,7 +76,7 @@ export default function MusclesTab({ data, bounds }: { data: TrainingData; bound
       </div>
 
       <SectionTitle>Media semanal del periodo</SectionTitle>
-      <ul className="divide-y divide-sep overflow-hidden rounded-card bg-card">
+      <ul className="lista">
         {ranked.map(({ m, sets, vol }) => (
           <li key={m}>
             <button

@@ -25,7 +25,7 @@ export function SegmentedControl<T extends string>({ value, options, onChange, l
             aria-checked={active}
             onClick={() => onChange(o.value)}
             className={cn(
-              'min-h-9 flex-1 rounded-full px-2 text-footnote transition-colors duration-150',
+              'min-h-11 flex-1 rounded-full px-2 text-footnote transition-colors duration-150',
               active ? 'bg-segment text-ink shadow-[0_1px_3px_rgba(0,0,0,0.12)]' : 'text-ink-2',
             )}
           >

@@ -15,8 +15,8 @@ export function Group({
 }) {
   return (
     <section className={className}>
-      {title && <h3 className="mb-1.5 px-4 text-footnote font-medium text-ink-2">{title}</h3>}
-      <div className="divide-y divide-sep overflow-hidden rounded-card bg-card">{children}</div>
+      {title && <h3 className="mb-1.5 px-4 text-footnote font-normal text-ink-2">{title}</h3>}
+      <div className="lista">{children}</div>
       {footer && <p className="mt-1.5 px-4 text-footnote text-ink-2">{footer}</p>}
     </section>
   )
@@ -33,7 +33,7 @@ export function Row({
   htmlFor?: string
 }) {
   return (
-    <div className="flex min-h-12 items-center justify-between gap-3 px-4 py-1.5">
+    <div className="flex min-h-14 items-center justify-between gap-3 px-4 py-1.5">
       <label htmlFor={htmlFor} className="text-body">
         {label}
       </label>
@@ -46,7 +46,7 @@ export function TextInput({ className, ...rest }: InputHTMLAttributes<HTMLInputE
   return (
     <input
       className={cn(
-        'min-h-12 w-full bg-transparent px-4 text-body outline-none placeholder:text-ink-2',
+        'min-h-14 w-full bg-transparent px-4 text-body outline-none placeholder:text-ink-2',
         className,
       )}
       {...rest}
@@ -85,7 +85,7 @@ export function Switch({
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={cn(
-        'relative h-[31px] w-[51px] shrink-0 rounded-full transition-colors duration-200',
+        'toque relative h-[31px] w-[51px] shrink-0 rounded-full transition-colors duration-200',
         checked ? 'bg-accent' : 'bg-fill-strong',
       )}
     >
@@ -117,7 +117,7 @@ export function Chip({
       aria-pressed={selected}
       onClick={onClick}
       className={cn(
-        'min-h-9 rounded-full px-3.5 text-subhead font-medium transition-colors duration-150',
+        'min-h-11 rounded-full px-3.5 text-subhead transition-colors duration-150',
         selected ? 'bg-accent text-on-accent' : 'bg-fill text-ink',
         className,
       )}

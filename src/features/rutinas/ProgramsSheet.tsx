@@ -64,7 +64,7 @@ function ProgramsBody() {
         <SortableList
           items={programs}
           getId={(p) => p.id}
-          className="divide-y divide-sep overflow-hidden rounded-card bg-card"
+          className="lista"
           onReorder={(from, to) =>
             void reorderPrograms(moveItem(programs, from, to).map((p) => p.id))
           }

@@ -44,7 +44,7 @@ export function PreV2Group() {
         type="button"
         onClick={() => void restore()}
         disabled={busy}
-        className="flex min-h-12 w-full items-center gap-3 px-4 text-body text-accent-ink active:bg-fill disabled:opacity-50"
+        className="flex min-h-14 w-full items-center gap-3 px-4 text-body text-accent-ink active:bg-fill disabled:opacity-50"
       >
         <History size={20} />
         Restaurar copia anterior a la v2

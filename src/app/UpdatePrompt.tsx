@@ -25,11 +25,11 @@ export function UpdatePrompt() {
     >
       <div className="flex items-center gap-3 rounded-full bg-card py-1.5 pr-1.5 pl-4 shadow-[var(--sombra-pop)] ring-1 ring-sep">
         <RefreshCw size={16} className="text-ink-2" aria-hidden />
-        <span className="text-subhead font-medium">Nueva versión disponible</span>
+        <span className="text-subhead">Nueva versión disponible</span>
         <button
           type="button"
           onClick={() => void updateServiceWorker(true)}
-          className="min-h-9 rounded-full bg-accent px-4 text-subhead font-semibold text-on-accent"
+          className="toque min-h-9 rounded-full bg-accent px-4 text-subhead font-semibold text-on-accent"
         >
           Actualizar
         </button>

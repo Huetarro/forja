@@ -86,7 +86,7 @@ export default function SettingsPage() {
         </Group>
 
         <section>
-          <h3 className="mb-1.5 px-4 text-footnote font-medium text-ink-2">Tema</h3>
+          <h3 className="mb-2 text-footnote font-normal text-ink-2">Tema</h3>
           <SegmentedControl
             label="Tema"
             value={settings.theme}
@@ -186,7 +186,7 @@ export default function SettingsPage() {
           <button
             type="button"
             onClick={() => void wipe()}
-            className="flex min-h-12 w-full items-center gap-3 px-4 text-body text-danger"
+            className="flex min-h-14 w-full items-center gap-3 px-4 text-body text-danger"
           >
             <Trash2 size={20} /> Borrar todos los datos
           </button>
@@ -208,7 +208,7 @@ function SettingsLink({
   children: React.ReactNode
 }) {
   return (
-    <Link to={to} className="flex min-h-12 items-center gap-3 px-4 active:bg-fill">
+    <Link to={to} className="flex min-h-14 items-center gap-3 px-4 active:bg-fill">
       <span className="text-accent-ink">{icon}</span>
       <span className="flex-1 text-body">{children}</span>
       <ChevronRight size={18} className="text-ink-2" aria-hidden />

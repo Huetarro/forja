@@ -194,6 +194,8 @@ export interface DayLog extends Sample {
   /** clave primaria: la fecha */
   date: LocalDate
   rest: boolean
+  /** v3.2: hizo deporte sin registrar entreno ni carrera (marcado a mano en el calendario) */
+  sport?: boolean
   supplements: Record<Id, boolean>
   nutrition: 'bien' | 'mal' | null
   sleepHours?: number
@@ -255,6 +257,8 @@ export interface Settings {
   routineIconsV2At?: number
   /** v3.1: «Aductor en máquina» pasado a libras (la máquina es de libras) */
   adductorLbAt?: number
+  /** v3.2: «Curl predicador» de Gym Sábado separado como el de Decathlon */
+  predicadorDecathlonAt?: number
 }
 
 /** v2: copia interna de todos los datos (tabla `snapshots`). */

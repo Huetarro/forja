@@ -37,7 +37,14 @@ describe('calendario', () => {
     expect(g.every((w) => w.length === 7)).toBe(true)
   })
   it('intensidad del mapa de calor', () => {
-    const base = { workouts: 0, runs: 0, rest: false, allSupplements: false, nutritionGood: false }
+    const base = {
+      workouts: 0,
+      runs: 0,
+      sport: false,
+      rest: false,
+      allSupplements: false,
+      nutritionGood: false,
+    }
     expect(activityLevel(base)).toBe(0)
     expect(activityLevel({ ...base, allSupplements: true })).toBe(1)
     expect(activityLevel({ ...base, workouts: 1 })).toBe(2)
@@ -45,6 +52,9 @@ describe('calendario', () => {
       3,
     )
     expect(activityLevel({ ...base, workouts: 1, runs: 1 })).toBe(4)
+    // Deporte marcado a mano: cuenta como un entreno, pero no suma si ya hay uno apuntado
+    expect(activityLevel({ ...base, sport: true })).toBe(2)
+    expect(activityLevel({ ...base, workouts: 1, sport: true })).toBe(2)
   })
   it('columnas del mapa de calor terminan hoy', () => {
     const cols = heatmapColumns('2026-11-04', 3)

@@ -26,7 +26,7 @@ export function SampleDataGroup() {
             await clearSampleData()
             toast('Datos de ejemplo borrados')
           }}
-          className="flex min-h-12 w-full items-center gap-3 px-4 text-body text-danger"
+          className="flex min-h-14 w-full items-center gap-3 px-4 text-body text-danger"
         >
           <Trash2 size={20} /> Borrar datos de ejemplo
         </button>
@@ -37,7 +37,7 @@ export function SampleDataGroup() {
             await loadSampleData()
             toast('Datos de ejemplo cargados')
           }}
-          className="flex min-h-12 w-full items-center gap-3 px-4 text-body text-accent-ink"
+          className="flex min-h-14 w-full items-center gap-3 px-4 text-body text-accent-ink"
         >
           <FlaskConical size={20} /> Cargar datos de ejemplo
         </button>

@@ -21,14 +21,16 @@ export function YearHeatmap({ today, onDay }: { today: LocalDate; onDay: (d: Loc
     if (el) el.scrollLeft = el.scrollWidth
   }, [data])
 
-  if (!data) return <div className="h-[132px]" />
+  if (!data) return <div className="h-[136px]" />
 
   const active = cols.flat().filter((d) => d && activityLevel(marksFor(data, d)) >= 2).length
   return (
     <section className="rounded-card bg-card p-4">
       <div className="mb-3 flex items-baseline justify-between">
         <h2 className="text-body font-semibold">Último año</h2>
-        <span className="tnum text-footnote text-ink-2">{active} días activos</span>
+        <span className="tnum text-footnote text-ink-2">
+          {active} {active === 1 ? 'día activo' : 'días activos'}
+        </span>
       </div>
       <div ref={scroller} className="-mx-1 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
         <div className="flex gap-[3px]" style={{ width: cols.length * 14 }}>
@@ -37,7 +39,10 @@ export function YearHeatmap({ today, onDay }: { today: LocalDate; onDay: (d: Loc
             const showMonth = firstDay && Number(firstDay.slice(8)) <= 7
             return (
               <div key={ci} className="flex flex-col gap-[3px]">
-                <span className="h-3 text-[9px] leading-3 whitespace-nowrap text-ink-2" aria-hidden>
+                <span
+                  className="h-4 text-caption leading-4 whitespace-nowrap text-ink-2"
+                  aria-hidden
+                >
                   {showMonth ? format(parseLocalDate(firstDay), 'MMM', { locale: es }) : ''}
                 </span>
                 {col.map((d, di) =>

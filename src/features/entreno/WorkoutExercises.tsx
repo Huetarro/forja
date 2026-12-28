@@ -146,7 +146,7 @@ export function WorkoutExercises({ bundle, exercises, mode }: Props) {
         <SortableList
           items={items}
           getId={(it) => it.id}
-          className="divide-y divide-sep overflow-hidden rounded-card bg-card"
+          className="lista"
           onReorder={(from, to) => void saveWorkoutExerciseLayout(moveItem(items, from, to))}
           renderItem={(it, handle) => (
             <div className="flex min-h-12 items-center bg-card pr-4">

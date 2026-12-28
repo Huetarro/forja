@@ -117,7 +117,7 @@ function RoutineMetaForm({ routine, onClose, onCreated, defaultProgramId }: Omit
       </Group>
 
       <section>
-        <h3 className="mb-2 px-4 text-footnote font-medium text-ink-2">Color</h3>
+        <h3 className="mb-2 text-footnote font-normal text-ink-2">Color</h3>
         <div
           className="grid grid-cols-5 gap-3 rounded-card bg-card p-4"
           role="radiogroup"
@@ -144,7 +144,7 @@ function RoutineMetaForm({ routine, onClose, onCreated, defaultProgramId }: Omit
       </section>
 
       <section>
-        <h3 className="mb-2 px-4 text-footnote font-medium text-ink-2">Icono</h3>
+        <h3 className="mb-2 text-footnote font-normal text-ink-2">Icono</h3>
         <div
           className="grid grid-cols-6 gap-2 rounded-card bg-card p-3"
           role="radiogroup"

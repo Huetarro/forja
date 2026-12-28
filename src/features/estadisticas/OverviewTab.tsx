@@ -29,7 +29,11 @@ export default function OverviewTab({ data, bounds }: { data: TrainingData; boun
   const o = overview(cur, data.exercises, runsCur.length, bounds.days)
   const p = prev ? overview(prev, data.exercises, runsPrev?.length ?? 0, bounds.days) : null
   const streak = computeStreak(
-    [...data.sessions.map((s) => s.date), ...data.runs.map((r) => r.date)],
+    [
+      ...data.sessions.map((s) => s.date),
+      ...data.runs.map((r) => r.date),
+      ...data.logs.filter((l) => l.sport).map((l) => l.date),
+    ],
     todayLocal(),
   )
 
@@ -190,7 +194,7 @@ export default function OverviewTab({ data, bounds }: { data: TrainingData; boun
           Ningún récord en este periodo.
         </p>
       ) : (
-        <ul className="divide-y divide-sep overflow-hidden rounded-card bg-card">
+        <ul className="lista">
           {records.map((r, i) => {
             const ex = data.exercises.get(r.exerciseId)
             return (

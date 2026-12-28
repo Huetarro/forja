@@ -123,7 +123,7 @@ export function SetRow({
             onClick={() => void setSetType(set, nextSetType(set.type))}
             aria-label={`Tipo: ${SET_TYPE_LABEL[set.type]}. Toca para cambiar`}
             className={cn(
-              'tnum grid size-9 place-items-center rounded-full font-bold',
+              'tnum toque grid size-9 place-items-center rounded-full font-bold',
               set.type === 'restpause' ? 'text-footnote' : 'text-subhead',
               SET_TYPE_CHIP[set.type],
             )}
@@ -246,7 +246,7 @@ function DropsEditor({ set, metric }: { set: WorkoutSet; metric: ExerciseMetric 
             type="button"
             onClick={() => save(drops.filter((_, k) => k !== i))}
             aria-label={`Eliminar ${name.toLowerCase()} ${i + 1}`}
-            className="grid size-9 place-items-center text-ink-2 active:text-danger"
+            className="toque grid size-9 place-items-center text-ink-2 active:text-danger"
           >
             <X size={17} />
           </button>

@@ -124,3 +124,31 @@ test('fotos: se guardan todas, se ven en Cuerpo y se amplían', async ({ page })
   await page.keyboard.press('Escape')
   await expect(viewer).toHaveCount(0)
 })
+
+test('marcar deporte en un día sin entreno apuntado', async ({ page }) => {
+  await onboard(page)
+  await page.getByRole('link', { name: 'Calendario' }).click()
+  await expect(page.getByText('0 días activos')).toBeVisible()
+  // Un día del mes pasado: siempre es anterior a hoy
+  await page.getByRole('button', { name: 'Mes anterior' }).click()
+  await page.getByRole('gridcell').nth(10).click()
+  const sheet = page.getByRole('dialog')
+  const sport = sheet.getByRole('switch', { name: 'He hecho deporte' })
+  await sport.click()
+  await expect(sport).toHaveAttribute('aria-checked', 'true')
+  await sheet.getByRole('button', { name: 'Hecho' }).click()
+
+  const marked = page.getByRole('gridcell', { name: /deporte/ })
+  await expect(marked).toHaveCount(1)
+  await expect(page.getByText('1 día activo')).toBeVisible()
+
+  // Se conserva al volver a abrir la app; descanso y deporte se excluyen
+  await page.reload()
+  await page.getByRole('button', { name: 'Mes anterior' }).click()
+  await marked.click()
+  await expect(sport).toHaveAttribute('aria-checked', 'true')
+  await sheet.getByRole('radio', { name: 'Descanso' }).click()
+  await expect(sport).toHaveAttribute('aria-checked', 'false')
+  await sheet.getByRole('button', { name: 'Hecho' }).click()
+  await expect(marked).toHaveCount(0)
+})

@@ -17,6 +17,11 @@ async function capture(scheme) {
     colorScheme: scheme,
   })
   const page = await ctx.newPage()
+  // Franja del reloj y del indicador de inicio, como en un iPhone
+  const cdp = await ctx.newCDPSession(page)
+  await cdp.send('Emulation.setSafeAreaInsetsOverride', {
+    insets: { top: 59, topMax: 59, bottom: 34, bottomMax: 34 },
+  })
   page.on('pageerror', (e) => console.error('ERROR', e.message))
   const names = []
   const shot = async (name) => {
@@ -50,6 +55,14 @@ async function capture(scheme) {
   await go('calendario', 'calendario')
   await page.getByRole('gridcell').nth(10).click()
   await shot('dia')
+  await page.getByRole('button', { name: 'Hecho' }).click()
+  await page.getByRole('button', { name: 'Mes anterior' }).click()
+  await page.getByRole('button', { name: 'Mes anterior' }).click()
+  await page.getByRole('gridcell').nth(8).click()
+  await page.getByRole('switch', { name: 'He hecho deporte' }).click()
+  await shot('dia-deporte')
+  await page.getByRole('button', { name: 'Hecho' }).click()
+  await shot('calendario-deporte')
   await go('estadisticas', 'stats-resumen')
   for (const tab of ['Ejercicios', 'Músculos', 'Cuerpo', 'Hábitos']) {
     await page.getByRole('tab', { name: tab }).click()
@@ -78,8 +91,12 @@ async function capture(scheme) {
   await page.getByRole('button', { name: 'Empezar entreno' }).click()
   await page.getByRole('timer').first().waitFor()
   await shot('entreno')
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+  await shot('entreno-abajo')
   await page.getByRole('button', { name: 'Terminar' }).click()
   await shot('terminar')
+  await page.getByRole('button', { name: 'Descartar y terminar' }).click()
+  await shot('cierre')
   await browser.close()
   return names
 }
@@ -87,7 +104,7 @@ async function capture(scheme) {
 const COLS = 7
 const W = 260
 const H = Math.round((W * 844) / 390)
-for (const scheme of ['light', 'dark']) {
+async function sheet(scheme) {
   const names = await capture(scheme)
   const rows = Math.ceil(names.length / COLS)
   const composite = await Promise.all(
@@ -110,3 +127,4 @@ for (const scheme of ['light', 'dark']) {
     .toFile(`screens/v3-${scheme}.png`)
   console.log(scheme, names.length)
 }
+await Promise.all(['light', 'dark'].map(sheet))

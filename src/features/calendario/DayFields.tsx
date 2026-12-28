@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Check } from 'lucide-react'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
-import { setAllSupplements, toggleSupplement, updateDayLog } from '@/db/days'
+import { setAllSupplements, setRest, toggleSupplement, updateDayLog } from '@/db/days'
 import type { DayLog, Supplement } from '@/db/schema'
 import { parseDecimal } from '@/domain/units'
 import { cn } from '@/lib/cn'
@@ -30,7 +30,7 @@ export function SupplementChips({
             aria-pressed={on}
             onClick={() => void toggleSupplement(date, s.id)}
             className={cn(
-              'flex min-h-10 items-center gap-1.5 rounded-full px-3.5 text-subhead font-medium transition-colors',
+              'flex min-h-11 items-center gap-1.5 rounded-full px-3.5 text-subhead transition-colors',
               on ? 'bg-accent text-on-accent' : 'bg-fill text-ink',
             )}
           >
@@ -49,7 +49,7 @@ export function SupplementChips({
               !all,
             )
           }
-          className="min-h-10 px-2 text-subhead font-semibold text-accent-ink"
+          className="min-h-11 px-2 text-subhead font-semibold text-accent-ink"
         >
           {all ? 'Desmarcar todos' : 'Marcar todos'}
         </button>
@@ -126,7 +126,7 @@ export function RestSegment({ date, log }: { date: string; log: DayLog }) {
         { value: 'normal', label: 'Día normal' },
         { value: 'rest', label: 'Descanso' },
       ]}
-      onChange={(v) => void updateDayLog(date, { rest: v === 'rest' })}
+      onChange={(v) => void setRest(date, v === 'rest')}
     />
   )
 }

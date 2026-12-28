@@ -191,7 +191,7 @@ function ExerciseForm({ onClose, exercise, onCreated, initialName }: Omit<Props,
       </Group>
 
       <section>
-        <h3 className="mb-2 px-4 text-footnote font-medium text-ink-2">Músculos secundarios</h3>
+        <h3 className="mb-2 text-footnote font-normal text-ink-2">Músculos secundarios</h3>
         <div className="flex flex-wrap gap-2 px-1">
           {MUSCLES.filter((m) => m !== primary).map((m) => (
             <Chip key={m} selected={secondary.includes(m)} onClick={() => toggleSecondary(m)}>

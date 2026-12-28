@@ -67,7 +67,7 @@ export default function ExercisesTab({
     )
 
   return (
-    <ul className="divide-y divide-sep overflow-hidden rounded-card bg-card">
+    <ul className="lista">
       {rows.map(({ e, rms, byReps, sessions }) => {
         const t = trendPct(rms)
         const last = rms[rms.length - 1]
@@ -79,15 +79,19 @@ export default function ExercisesTab({
               className="flex min-h-16 w-full items-center gap-3 px-4 py-2 text-left active:bg-fill"
             >
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-body font-semibold">{e.name}</span>
+                <span className="block text-body font-semibold text-pretty">{e.name}</span>
                 <span className="tnum block text-footnote text-ink-2">
-                  {sessions} {sessions === 1 ? 'sesión' : 'sesiones'}
-                  {last !== undefined
-                    ? byReps
-                      ? ` · máx. ${formatNumber(last, 0)} ${e.metric === 'segundos' ? 's' : 'reps'}`
-                      : ` · 1RM ${formatNumber(last, 1)} ${e.unit}`
-                    : ''}
-                  {e.unilateral ? ' · Izq' : ''}
+                  <span className="block">
+                    {sessions} {sessions === 1 ? 'sesión' : 'sesiones'}
+                    {e.unilateral ? ' · Izq' : ''}
+                  </span>
+                  {last !== undefined && (
+                    <span className="block whitespace-nowrap">
+                      {byReps
+                        ? `Máx. ${formatNumber(last, 0)} ${e.metric === 'segundos' ? 's' : 'reps'}`
+                        : `1RM ${formatNumber(last, 1)} ${e.unit}`}
+                    </span>
+                  )}
                 </span>
               </span>
               <Sparkline values={rms} />

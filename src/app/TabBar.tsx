@@ -24,7 +24,7 @@ export function TabBar() {
               end={to === '/'}
               className={({ isActive }) =>
                 cn(
-                  'flex min-h-[50px] flex-col items-center justify-center gap-0.5 pt-1.5 text-[10px] font-medium transition-colors',
+                  'flex min-h-[50px] flex-col items-center justify-center gap-0.5 pt-1.5 text-caption transition-colors',
                   isActive ? 'text-accent-ink' : 'text-ink-2',
                 )
               }

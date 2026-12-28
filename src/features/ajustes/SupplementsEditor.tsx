@@ -14,8 +14,8 @@ export function SupplementsEditor() {
 
   return (
     <section>
-      <h3 className="mb-1.5 px-4 text-footnote font-medium text-ink-2">Suplementos</h3>
-      <div className="overflow-hidden rounded-card bg-card">
+      <h3 className="mb-1.5 px-4 text-footnote font-normal text-ink-2">Suplementos</h3>
+      <div className="overflow-hidden rounded-[var(--r-lista)] bg-card">
         <SortableList
           items={list}
           getId={(s) => s.id}
@@ -70,7 +70,7 @@ export function SupplementsEditor() {
             type="submit"
             disabled={!name.trim()}
             aria-label="Añadir suplemento"
-            className="grid size-10 place-items-center rounded-full text-accent-ink disabled:opacity-30"
+            className="toque grid size-10 place-items-center rounded-full text-accent-ink disabled:opacity-30"
           >
             <Plus size={22} />
           </button>

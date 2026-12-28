@@ -17,7 +17,7 @@ export function NavBar({ title, backLabel = 'Atrás', action }: Props) {
     else navigate('/')
   }
   return (
-    <div className="sticky top-0 z-20 -mx-4 grid grid-cols-[1fr_auto_1fr] items-center bg-tabbar px-1 pt-1 backdrop-blur-[20px] backdrop-saturate-[1.8]">
+    <div className="sticky top-0 z-20 -mx-4 mt-[calc(-1*env(safe-area-inset-top))] grid grid-cols-[1fr_auto_1fr] items-center bg-tabbar px-1 pt-[calc(env(safe-area-inset-top)+4px)] backdrop-blur-[20px] backdrop-saturate-[1.8]">
       <button
         type="button"
         onClick={goBack}

@@ -45,7 +45,7 @@ export default function HistoryPage() {
               <h2 className="mb-1.5 px-1 text-footnote font-semibold text-ink-2">
                 {capitalize(format(parseLocalDate(`${month}-01`), 'MMMM yyyy', { locale: es }))}
               </h2>
-              <ul className="divide-y divide-sep overflow-hidden rounded-card bg-card">
+              <ul className="lista">
                 {list.map((w) => (
                   <li key={w.id}>
                     <Link
@@ -58,7 +58,7 @@ export default function HistoryPage() {
                         aria-hidden
                       />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-body font-medium">
+                        <span className="block truncate text-body font-semibold">
                           {w.routineName}
                         </span>
                         <span className="tnum block text-footnote text-ink-2">

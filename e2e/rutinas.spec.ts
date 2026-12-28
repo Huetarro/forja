@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { onboard } from './helpers'
+import { newExerciseInPicker, onboard } from './helpers'
 
 async function createExercise(
   page: Page,
@@ -131,4 +131,21 @@ test('programas: crear y agrupar rutinas', async ({ page }) => {
   await page.getByRole('button', { name: 'Crear', exact: true }).click()
   await page.getByRole('button', { name: 'OK' }).click()
   await expect(page.getByText(/Fuerza · Sin entrenos aún/)).toBeVisible()
+})
+
+test('el curl predicador de Gym Sábado pasa a ser el de Decathlon', async ({ page }) => {
+  await onboard(page)
+  await page.getByRole('button', { name: 'Crear rutina' }).click()
+  await page.getByLabel('Nombre de la rutina').fill('Gym Sábado')
+  await page.getByRole('button', { name: 'Crear', exact: true }).click()
+  await page.getByRole('button', { name: 'Añadir ejercicios' }).click()
+  await newExerciseInPicker(page, 'Curl predicador', 'Bíceps')
+  await page.getByRole('button', { name: 'Añadir (1)' }).click()
+  await page.getByRole('button', { name: 'OK' }).click()
+  await expect(page.getByText('Curl predicador', { exact: true })).toBeVisible()
+
+  // Se aplica al abrir la app
+  await page.reload()
+  await expect(page.getByText('«Curl predicador de Decathlon» ya va por separado')).toBeVisible()
+  await expect(page.getByText('Curl predicador de Decathlon', { exact: true })).toBeVisible()
 })

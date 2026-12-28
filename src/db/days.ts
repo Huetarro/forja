@@ -25,6 +25,16 @@ export async function updateDayLog(
   })
 }
 
+/** Marca un día con deporte sin entreno apuntado. Deporte y descanso se excluyen. */
+export async function setSport(date: LocalDate, sport: boolean): Promise<void> {
+  await updateDayLog(date, sport ? { sport, rest: false } : { sport })
+}
+
+/** Marca un día como descanso o normal. Deporte y descanso se excluyen. */
+export async function setRest(date: LocalDate, rest: boolean): Promise<void> {
+  await updateDayLog(date, rest ? { rest, sport: false } : { rest })
+}
+
 export async function toggleSupplement(date: LocalDate, id: string): Promise<void> {
   await db.transaction('rw', db.dayLogs, async () => {
     const current = (await db.dayLogs.get(date)) ?? emptyDayLog(date)
@@ -198,7 +208,7 @@ export function useRangeData(from: LocalDate, to: LocalDate): RangeData | undefi
   }, [from, to])
 }
 
-/** Racha semanal (entrenos terminados o carreras). */
+/** Racha semanal (entrenos terminados, carreras o días marcados con deporte). */
 export function useStreak(): StreakResult | undefined {
   return useLiveQuery(async () => {
     const dates: LocalDate[] = []
@@ -207,6 +217,9 @@ export function useStreak(): StreakResult | undefined {
       .equals('terminado')
       .each((w) => dates.push(w.date))
     await db.runs.each((r) => dates.push(r.date))
+    await db.dayLogs.each((l) => {
+      if (l.sport) dates.push(l.date)
+    })
     return computeStreak(dates, todayLocal())
   })
 }

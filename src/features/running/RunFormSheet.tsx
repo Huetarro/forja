@@ -167,7 +167,7 @@ function RunForm({
       </Group>
 
       <section>
-        <h3 className="mb-2 px-4 text-footnote font-medium text-ink-2">Tipo</h3>
+        <h3 className="mb-2 text-footnote font-normal text-ink-2">Tipo</h3>
         <div className="flex flex-wrap gap-2 px-1">
           {RUN_TYPES.map((t) => (
             <Chip key={t.value} selected={type === t.value} onClick={() => setType(t.value)}>
@@ -210,7 +210,7 @@ function RunForm({
           <button
             type="button"
             onClick={() => void remove()}
-            className="flex min-h-12 w-full items-center gap-3 px-4 text-body text-danger"
+            className="flex min-h-14 w-full items-center gap-3 px-4 text-body text-danger"
           >
             <Trash2 size={20} /> Eliminar carrera
           </button>

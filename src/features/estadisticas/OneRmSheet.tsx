@@ -64,8 +64,8 @@ function Calculator() {
         <table className="w-full overflow-hidden rounded-card bg-card text-body">
           <thead>
             <tr className="text-footnote text-ink-2">
-              <th className="px-4 py-2 text-left font-medium">% del 1RM</th>
-              <th className="px-4 py-2 text-right font-medium">Peso</th>
+              <th className="px-4 py-2 text-left font-semibold">% del 1RM</th>
+              <th className="px-4 py-2 text-right font-semibold">Peso</th>
             </tr>
           </thead>
           <tbody className="tnum divide-y divide-sep">

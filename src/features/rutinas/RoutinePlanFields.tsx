@@ -198,7 +198,7 @@ function Stepper({
         onClick={() => onChange(Math.max(1, value - 1))}
         disabled={value <= 1}
         aria-label={`Quitar ${label}`}
-        className="grid size-8 place-items-center rounded-full bg-card disabled:opacity-30"
+        className="toque grid size-8 place-items-center rounded-full bg-card disabled:opacity-30"
       >
         <Minus size={16} />
       </button>
@@ -209,7 +209,7 @@ function Stepper({
         type="button"
         onClick={() => onChange(Math.min(5, value + 1))}
         aria-label={`Añadir ${label}`}
-        className="grid size-8 place-items-center rounded-full bg-card"
+        className="toque grid size-8 place-items-center rounded-full bg-card"
       >
         <Plus size={16} />
       </button>

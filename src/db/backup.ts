@@ -189,6 +189,7 @@ export async function exportCsv(): Promise<File[]> {
     [
       'Fecha',
       'Descanso',
+      'Deporte sin registrar',
       'Alimentación',
       'Horas de sueño',
       'Estiramientos',
@@ -201,6 +202,7 @@ export async function exportCsv(): Promise<File[]> {
       .map((l) => [
         l.date,
         l.rest,
+        l.sport === true,
         l.nutrition ?? '',
         l.sleepHours,
         l.stretching,

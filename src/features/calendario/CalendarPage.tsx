@@ -34,7 +34,7 @@ export default function CalendarPage() {
         <h1 className="font-display text-large font-bold tracking-tight">Calendario</h1>
         <Link
           to="/historial"
-          className="flex min-h-touch items-center gap-1.5 text-body font-medium text-accent-ink"
+          className="flex min-h-touch items-center gap-1.5 text-body text-accent-ink"
         >
           <History size={19} aria-hidden /> Historial
         </Link>

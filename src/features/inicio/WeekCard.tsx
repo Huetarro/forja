@@ -45,9 +45,11 @@ export function WeekCard() {
               ? routineColor(m.gymColors[0])
               : m.runs > 0
                 ? 'var(--run)'
-                : m.rest
-                  ? 'var(--rest)'
-                  : undefined
+                : m.sport
+                  ? 'var(--sport)'
+                  : m.rest
+                    ? 'var(--rest)'
+                    : undefined
           return (
             <li key={d} className="flex flex-col items-center gap-1.5">
               <span
@@ -68,6 +70,7 @@ export function WeekCard() {
                   d,
                   m.workouts ? 'gimnasio' : null,
                   m.runs ? 'running' : null,
+                  m.sport ? 'deporte' : null,
                   m.rest ? 'descanso' : null,
                 ]
                   .filter(Boolean)

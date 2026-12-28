@@ -72,7 +72,7 @@ export default function ArchivedPage() {
                   Promise.all(ids.map((id) => setRoutineArchived(id, true))).then(() => undefined),
                 )
               }}
-              className="flex min-h-12 w-full items-center gap-3 px-4 text-body text-accent-ink"
+              className="flex min-h-14 w-full items-center gap-3 px-4 text-body text-accent-ink"
             >
               <ArchiveRestore size={20} /> Restaurar todas las rutinas
             </button>

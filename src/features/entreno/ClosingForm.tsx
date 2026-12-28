@@ -106,7 +106,7 @@ export function Scale({
 }) {
   return (
     <section>
-      <h3 className="mb-1.5 px-4 text-footnote font-medium text-ink-2">{label}</h3>
+      <h3 className="mb-2 text-footnote font-normal text-ink-2">{label}</h3>
       <div className="grid grid-cols-5 gap-2" role="radiogroup" aria-label={label}>
         {[1, 2, 3, 4, 5].map((n) => (
           <button

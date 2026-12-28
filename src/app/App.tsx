@@ -2,7 +2,12 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { requestPersistentStorage } from '@/db/db'
 import { purgeOldSnapshot } from '@/db/snapshot'
-import { useAdductorLbUpdate, useAnatomyIconsUpdate, useAutoLoadPlanV2 } from './useAutoLoadPlanV2'
+import {
+  useAdductorLbUpdate,
+  usePredicadorDecathlonUpdate,
+  useAnatomyIconsUpdate,
+  useAutoLoadPlanV2,
+} from './useAutoLoadPlanV2'
 import { useTapOutsideHidesKeyboard } from '@/lib/keyboard'
 import { useSettings } from '@/db/settings'
 import { InstallScreen } from '@/features/instalar/InstallScreen'
@@ -38,6 +43,7 @@ export function App() {
   useAutoLoadPlanV2(settings)
   useAnatomyIconsUpdate(settings)
   useAdductorLbUpdate(settings)
+  usePredicadorDecathlonUpdate(settings)
 
   useEffect(() => {
     void requestPersistentStorage()

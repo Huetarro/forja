@@ -8,6 +8,7 @@ import { Group, Row, Switch, TextArea } from '@/components/ui/Form'
 import {
   addPhoto,
   deletePhoto,
+  setSport,
   updateDayLog,
   useDayLog,
   usePhotos,
@@ -15,7 +16,7 @@ import {
   useSupplements,
 } from '@/db/days'
 import { formatCardio } from '@/domain/cardio'
-import { capitalize, longDate, type LocalDate } from '@/domain/dates'
+import { capitalize, longDate, todayLocal, type LocalDate } from '@/domain/dates'
 import { formatDuration } from '@/domain/timer'
 import { formatNumber } from '@/domain/units'
 import { routineColor } from '@/lib/routineStyle'
@@ -63,15 +64,30 @@ function DayContent({ date }: { date: LocalDate }) {
     else toast(`${ok} fotos añadidas; ${failed} no se pudieron guardar`)
   }
 
+  const logged = range.workouts.length > 0 || range.runs.length > 0
+
   return (
     <div className="space-y-6 pt-2" key={date}>
-      {(range.workouts.length > 0 || range.runs.length > 0) && (
+      {/* Deporte sin entreno ni carrera apuntados: basta con marcarlo */}
+      {!logged && date <= todayLocal() && (
+        <Group footer="Para días sin entreno ni carrera apuntados. Cuenta en el calendario y en la racha.">
+          <Row label="He hecho deporte">
+            <Switch
+              label="He hecho deporte"
+              checked={log.sport === true}
+              onChange={(sport) => void setSport(date, sport)}
+            />
+          </Row>
+        </Group>
+      )}
+
+      {logged && (
         <Group title="Actividad">
           {range.workouts.map((w) => (
             <Fragment key={w.id}>
               <Link
                 to={`/historial/${w.id}`}
-                className="flex min-h-12 items-center gap-3 px-4 active:bg-fill"
+                className="flex min-h-14 items-center gap-3 px-4 active:bg-fill"
               >
                 <span
                   className="grid size-7 place-items-center rounded-md text-white"
@@ -86,7 +102,7 @@ function DayContent({ date }: { date: LocalDate }) {
                 <ChevronRight size={18} className="text-ink-2" aria-hidden />
               </Link>
               {w.cardio && (
-                <div className="flex min-h-12 items-center gap-3 px-4">
+                <div className="flex min-h-14 items-center gap-3 px-4">
                   <span className="grid size-7 place-items-center rounded-md bg-fill text-cardio">
                     <HeartPulse size={15} aria-hidden />
                   </span>
@@ -100,7 +116,7 @@ function DayContent({ date }: { date: LocalDate }) {
             <Link
               key={r.id}
               to={`/running/${r.id}`}
-              className="flex min-h-12 items-center gap-3 px-4 active:bg-fill"
+              className="flex min-h-14 items-center gap-3 px-4 active:bg-fill"
             >
               <span className="grid size-7 place-items-center rounded-md bg-run text-white">
                 <Footprints size={15} aria-hidden />
@@ -118,7 +134,7 @@ function DayContent({ date }: { date: LocalDate }) {
       <RestSegment date={date} log={log} />
 
       <section>
-        <h3 className="mb-2 px-4 text-footnote font-medium text-ink-2">Suplementos</h3>
+        <h3 className="mb-2 text-footnote font-normal text-ink-2">Suplementos</h3>
         {supplements.length === 0 ? (
           <p className="px-4 text-subhead text-ink-2">
             No tienes suplementos activos. Añádelos en Ajustes.
@@ -129,7 +145,7 @@ function DayContent({ date }: { date: LocalDate }) {
       </section>
 
       <section>
-        <h3 className="mb-2 px-4 text-footnote font-medium text-ink-2">Alimentación</h3>
+        <h3 className="mb-2 text-footnote font-normal text-ink-2">Alimentación</h3>
         <NutritionToggle date={date} log={log} />
       </section>
 
@@ -164,7 +180,7 @@ function DayContent({ date }: { date: LocalDate }) {
       </Group>
 
       <section>
-        <h3 className="mb-2 px-4 text-footnote font-medium text-ink-2">Fotos de progreso</h3>
+        <h3 className="mb-2 text-footnote font-normal text-ink-2">Fotos de progreso</h3>
         <div className="grid grid-cols-3 gap-2">
           {photos.map((p) => (
             <div key={p.id} className="relative aspect-[3/4] overflow-hidden rounded-md bg-fill">
@@ -187,7 +203,7 @@ function DayContent({ date }: { date: LocalDate }) {
                   toast('Foto eliminada', undo)
                 }}
                 aria-label="Eliminar foto"
-                className="absolute top-1 right-1 grid size-8 place-items-center rounded-full bg-black/55 text-white"
+                className="absolute top-1 right-1 toque grid size-8 place-items-center rounded-full bg-black/55 text-white"
               >
                 <X size={16} />
               </button>

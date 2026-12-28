@@ -226,7 +226,7 @@ function MenuRow({
       type="button"
       onClick={onClick}
       className={cn(
-        'flex min-h-12 w-full items-center gap-3 px-4 text-body active:bg-fill',
+        'flex min-h-14 w-full items-center gap-3 px-4 text-body active:bg-fill',
         danger ? 'text-danger' : 'text-accent-ink',
       )}
     >

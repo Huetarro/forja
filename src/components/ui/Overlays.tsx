@@ -97,7 +97,7 @@ function Toasts() {
                   void t.undo?.()
                   dismiss(t.id)
                 }}
-                className="min-h-9 rounded-full px-3 font-semibold text-accent-ink"
+                className="toque min-h-9 rounded-full px-3 font-semibold text-accent-ink"
               >
                 Deshacer
               </button>

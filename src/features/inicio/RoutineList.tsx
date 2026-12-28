@@ -60,7 +60,7 @@ export function RoutineList({ routines, programs, counts, lastDates }: Props) {
           <button
             type="button"
             onClick={() => setSorting((s) => !s)}
-            className="min-h-touch px-1 text-body font-medium text-accent-ink"
+            className="min-h-touch px-1 text-body text-accent-ink"
           >
             {sorting ? 'Hecho' : 'Ordenar'}
           </button>
@@ -77,7 +77,7 @@ export function RoutineList({ routines, programs, counts, lastDates }: Props) {
               <SortableList
                 items={g.routines}
                 getId={(r) => r.id}
-                className="divide-y divide-sep overflow-hidden rounded-card bg-card"
+                className="lista"
                 onReorder={(from, to) => reorderInGroup(g.key, from, to)}
                 renderItem={(r, handle) => (
                   <div className="flex min-h-16 items-center gap-3 bg-card pr-4">
@@ -88,7 +88,7 @@ export function RoutineList({ routines, programs, counts, lastDates }: Props) {
                 )}
               />
             ) : (
-              <ul className="divide-y divide-sep overflow-hidden rounded-card bg-card">
+              <ul className="lista">
                 {g.routines.map((r) => (
                   <li key={r.id}>
                     <Link

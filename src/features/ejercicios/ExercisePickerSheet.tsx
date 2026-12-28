@@ -103,7 +103,7 @@ function PickerBody({
                     {on && <Check size={14} />}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-body font-medium">{e.name}</span>
+                    <span className="block truncate text-body font-semibold">{e.name}</span>
                     <span className="block truncate text-footnote text-ink-2">
                       {exerciseMeta(e)}
                     </span>

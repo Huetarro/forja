@@ -41,7 +41,7 @@ export function ExerciseBrowser({ exercises, renderItem, renderEmpty }: Props) {
             type="button"
             onClick={() => setQuery('')}
             aria-label="Borrar búsqueda"
-            className="grid size-8 place-items-center text-ink-2"
+            className="toque grid size-8 place-items-center text-ink-2"
           >
             <X size={16} />
           </button>
@@ -82,7 +82,7 @@ export function ExerciseBrowser({ exercises, renderItem, renderEmpty }: Props) {
       </div>
 
       {results.length > 0 ? (
-        <ul className="mt-1 divide-y divide-sep overflow-hidden rounded-card bg-card">
+        <ul className="mt-1 lista">
           {results.map((e) => (
             <li key={e.id}>{renderItem(e)}</li>
           ))}

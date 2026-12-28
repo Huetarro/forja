@@ -29,7 +29,7 @@ export function TechniqueChips({ chips }: { chips: readonly TechniqueChip[] }) {
           )}
         >
           {c.label}
-          {c.detail && <span className="ml-1 font-medium">· {c.detail}</span>}
+          {c.detail && <span className="ml-1 font-normal">· {c.detail}</span>}
         </button>
       ))}
       <BottomSheet open={open !== null} onClose={() => setOpen(null)} title={open?.label ?? ''}>

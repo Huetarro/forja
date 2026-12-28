@@ -125,7 +125,7 @@ function Action({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex min-h-12 w-full items-center gap-3 px-4 text-body text-accent-ink active:bg-fill disabled:opacity-50"
+      className="flex min-h-14 w-full items-center gap-3 px-4 text-body text-accent-ink active:bg-fill disabled:opacity-50"
     >
       {icon}
       {children}

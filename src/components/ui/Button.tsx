@@ -19,7 +19,7 @@ const variants: Record<Variant, string> = {
 }
 
 const sizes: Record<Size, string> = {
-  sm: 'min-h-9 px-3.5 text-subhead rounded-full',
+  sm: 'toque min-h-9 px-3.5 text-subhead rounded-full',
   md: 'min-h-touch px-5 text-body rounded-full',
   lg: 'min-h-13 px-6 text-body rounded-full',
 }

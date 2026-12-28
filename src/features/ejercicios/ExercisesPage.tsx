@@ -42,7 +42,7 @@ export default function ExercisesPage() {
                 className="flex min-h-14 items-center gap-3 px-4 py-2 active:bg-fill"
               >
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-body font-medium">{e.name}</div>
+                  <div className="truncate text-body font-semibold">{e.name}</div>
                   <div className="truncate text-footnote text-ink-2">{exerciseMeta(e)}</div>
                 </div>
                 <ChevronRight size={18} className="text-ink-2" aria-hidden />

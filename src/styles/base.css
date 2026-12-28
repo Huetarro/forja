@@ -100,6 +100,43 @@ textarea::placeholder {
   box-shadow: none;
 }
 
+/* Listas en grupo como las de iOS (DESIGN.md §3): radio 14 y separador fino que empieza
+   donde el texto. Es un fondo y no un borde para que sirva también en campos de texto. */
+.lista {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  border-radius: var(--r-lista);
+  background-color: var(--surface);
+}
+.lista > * + * {
+  background-image: linear-gradient(var(--line), var(--line));
+  background-repeat: no-repeat;
+  background-position: right top;
+  background-size: calc(100% - var(--sangria, 16px)) 1px;
+}
+/* Con icono delante, el separador empieza después de él */
+.lista > *:has(> svg:first-child, > :is(a, button) > svg:first-child) {
+  --sangria: 48px;
+}
+
+/* Controles pequeños a la vista con 44 px para el dedo */
+@layer base {
+  .toque {
+    position: relative;
+  }
+}
+.toque::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
 .tnum {
   font-variant-numeric: tabular-nums;
 }
