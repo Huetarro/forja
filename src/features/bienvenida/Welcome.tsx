@@ -1,27 +1,12 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/Button'
-import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { updateSettings } from '@/db/settings'
-import type { ThemePref } from '@/db/schema'
-import { applyTheme } from '@/lib/theme'
-
-const THEMES: Array<{ value: ThemePref; label: string }> = [
-  { value: 'auto', label: 'Automático' },
-  { value: 'light', label: 'Claro' },
-  { value: 'dark', label: 'Oscuro' },
-]
 
 export function Welcome() {
   const [name, setName] = useState('Dani')
-  const [theme, setTheme] = useState<ThemePref>('auto')
-
-  const changeTheme = (t: ThemePref) => {
-    setTheme(t)
-    applyTheme(t)
-  }
 
   const start = async () => {
-    await updateSettings({ userName: name.trim() || 'Dani', theme, onboarded: true })
+    await updateSettings({ userName: name.trim() || 'Dani', onboarded: true })
   }
 
   return (
@@ -54,11 +39,6 @@ export function Welcome() {
             className="h-13 w-full rounded-md bg-card px-4 text-body outline-none focus:ring-2 focus:ring-focus"
           />
         </label>
-
-        <div className="mt-6">
-          <span className="mb-2 block px-1 text-footnote font-semibold text-ink-2">Tema</span>
-          <SegmentedControl label="Tema" value={theme} options={THEMES} onChange={changeTheme} />
-        </div>
       </div>
 
       <div className="pb-6">

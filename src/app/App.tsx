@@ -13,7 +13,6 @@ import { useSettings } from '@/db/settings'
 import { InstallScreen } from '@/features/instalar/InstallScreen'
 import { Welcome } from '@/features/bienvenida/Welcome'
 import { installScreenSkipped, isStandalone, skipInstallScreen } from '@/lib/standalone'
-import { useApplyTheme } from '@/lib/theme'
 import { Layout } from './Layout'
 import { ResumeActiveWorkout } from './ResumeActiveWorkout'
 import { UpdatePrompt } from './UpdatePrompt'
@@ -38,7 +37,6 @@ const WorkoutDetailPage = lazy(() => import('@/features/historial/WorkoutDetailP
 export function App() {
   const settings = useSettings()
   const [showInstall, setShowInstall] = useState(() => !isStandalone() && !installScreenSkipped())
-  useApplyTheme(settings?.theme)
   useTapOutsideHidesKeyboard()
   useAutoLoadPlanV2(settings)
   useAnatomyIconsUpdate(settings)

@@ -112,7 +112,7 @@ export default function OverviewTab({ data, bounds }: { data: TrainingData; boun
         />
         <div className="rounded-card bg-card p-3.5">
           <div className="text-footnote text-ink-2">Racha</div>
-          <div className="tnum mt-0.5 flex items-center gap-1 font-display text-title2 font-bold">
+          <div className="tnum mt-0.5 flex items-center gap-1 font-display text-cifra font-bold tracking-tight">
             <Flame size={20} className="text-ink-2" aria-hidden /> {streak.current} sem
           </div>
           <div className="tnum text-footnote text-ink-2">Mejor: {streak.best} sem</div>

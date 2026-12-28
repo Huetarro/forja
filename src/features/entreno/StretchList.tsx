@@ -66,7 +66,7 @@ export function StretchList({ workout }: { workout: Workout }) {
                 <span
                   className={cn(
                     'grid size-7 shrink-0 place-items-center rounded-full transition-colors',
-                    isDone ? 'bg-success text-white' : 'border-2 border-fill-strong',
+                    isDone ? 'bg-success text-on-color' : 'border-2 border-fill-strong',
                   )}
                 >
                   {isDone && <Check size={16} />}

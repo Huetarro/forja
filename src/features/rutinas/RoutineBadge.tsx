@@ -13,7 +13,7 @@ export function RoutineBadge({
 }) {
   return (
     <span
-      className="grid shrink-0 place-items-center text-white"
+      className="grid shrink-0 place-items-center text-on-color"
       style={{
         width: size,
         height: size,

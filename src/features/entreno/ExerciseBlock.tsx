@@ -22,6 +22,8 @@ interface Props {
   we: WorkoutExercise
   exercise: Exercise | undefined
   sets: WorkoutSet[]
+  /** serie que toca ahora en el entreno (se ve en grande); puede ser de otro ejercicio */
+  currentSetId: string | null
   /** sesiones anteriores del ejercicio, la más reciente primero */
   history: Array<HistorySession<WorkoutSet>>
   position: SupersetPosition
@@ -40,6 +42,7 @@ export function ExerciseBlock({
   we,
   exercise,
   sets,
+  currentSetId,
   history,
   position,
   deload,
@@ -66,6 +69,7 @@ export function ExerciseBlock({
     negative: we.negative,
     pause: we.pause,
   })
+  const active = sets.some((s) => s.id === currentSetId)
   const line = planLine(we, metric, position)
 
   // Serie "anterior" equivalente: misma posición entre las del mismo lado
@@ -86,7 +90,12 @@ export function ExerciseBlock({
       <div className={cn('overflow-hidden rounded-card bg-card', position !== 'none' && 'ml-3')}>
         <header className="flex items-start gap-2 pt-3 pr-1 pl-4">
           <div className="min-w-0 flex-1">
-            <h2 className="text-title3 leading-tight font-bold">
+            <h2
+              className={cn(
+                'leading-tight font-bold',
+                active ? 'font-display text-title1' : 'text-title3',
+              )}
+            >
               {exercise?.name ?? 'Ejercicio eliminado'}
             </h2>
             <div className="mt-1 flex flex-wrap items-center gap-1.5">
@@ -152,18 +161,19 @@ export function ExerciseBlock({
           </div>
         )}
 
-        <div
-          className="mt-2 grid grid-cols-[38px_minmax(0,1fr)_68px_54px_44px] gap-1.5 px-3 pb-1 text-caption font-semibold text-ink-2"
-          aria-hidden
-        >
-          <span className="text-center">Serie</span>
-          <span>Anterior</span>
-          <span className="text-center">{unit}</span>
-          <span className="text-center">{metricShort(metric)}</span>
-          <span />
-        </div>
+        {/* La serie que toca va la primera a la vista (order), sin moverla de sitio en la página */}
+        <div className="mt-2 flex flex-col">
+          <div
+            className="grid grid-cols-[38px_minmax(0,1fr)_68px_54px_44px] gap-1.5 px-3 pb-1 text-caption font-semibold text-ink-2"
+            aria-hidden
+          >
+            <span className="text-center">Serie</span>
+            <span>Anterior</span>
+            <span className="text-center">{unit}</span>
+            <span className="text-center">{metricShort(metric)}</span>
+            <span />
+          </div>
 
-        <div className="divide-y divide-sep/60">
           {sets.map((s, i) => (
             <SetRow
               key={s.id}
@@ -178,6 +188,8 @@ export function ExerciseBlock({
                 onSetCompleted(done, liveSetRecords(historySets, updated, i))
               }}
               onDelete={onDeleteSet}
+              current={s.id === currentSetId}
+              unit={unit}
             />
           ))}
         </div>

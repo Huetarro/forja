@@ -16,7 +16,7 @@ export const ShareCard = forwardRef<HTMLDivElement, { data: SummaryData }>(funct
   ref,
 ) {
   const { workout, routine, summary } = data
-  const color = routine ? routineColor(routine.color) : '#83868e'
+  const color = routine ? routineColor(routine.color) : '#a1a5ac'
   const stats = [
     { label: 'Duración', value: formatDuration(summary.durationSec) },
     { label: 'Volumen', value: `${formatNumber(Math.round(summary.volumeKg), 0)} kg` },
@@ -29,7 +29,7 @@ export const ShareCard = forwardRef<HTMLDivElement, { data: SummaryData }>(funct
       style={{
         width: 360,
         height: 640,
-        background: '#1d1d1f',
+        background: '#000000',
         fontFamily:
           '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Variable", "Segoe UI", sans-serif',
       }}

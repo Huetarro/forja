@@ -21,7 +21,9 @@ export function StatTile({ label, value, current, previous, goodUp = true }: Pro
   return (
     <div className="rounded-card bg-card p-3.5">
       <div className="text-footnote text-ink-2">{label}</div>
-      <div className="tnum mt-0.5 font-display text-title2 font-bold tracking-tight">{value}</div>
+      <div className="tnum mt-0.5 font-display text-cifra font-bold whitespace-nowrap tracking-tight">
+        {value}
+      </div>
       {pct !== null && Math.abs(pct) >= 0.5 && (
         <div
           className={cn(

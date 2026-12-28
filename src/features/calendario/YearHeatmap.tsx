@@ -7,7 +7,13 @@ import { longDate, parseLocalDate, type LocalDate } from '@/domain/dates'
 import { cn } from '@/lib/cn'
 import { marksFor } from './dayMarks'
 
-const LEVEL_CLASS = ['bg-fill', 'bg-accent/25', 'bg-accent/50', 'bg-accent/75', 'bg-accent']
+const LEVEL_CLASS = [
+  'bg-fill',
+  'bg-chart-gym/25',
+  'bg-chart-gym/50',
+  'bg-chart-gym/75',
+  'bg-chart-gym',
+]
 
 /** Mapa de calor del último año (tipo GitHub). Tocar una celda abre el día. */
 export function YearHeatmap({ today, onDay }: { today: LocalDate; onDay: (d: LocalDate) => void }) {

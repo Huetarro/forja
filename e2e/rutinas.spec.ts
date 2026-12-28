@@ -87,7 +87,7 @@ test('crear rutina con ejercicios, tipos de serie y superserie', async ({ page }
 
   // En Inicio aparece agrupada y sugerida
   await page.getByRole('link', { name: 'Inicio' }).click()
-  await expect(page.getByText('Te toca hoy')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Te toca hoy' })).toBeVisible()
   await expect(
     page.getByRole('listitem').getByRole('link', { name: /Torso A.*3 ejercicios/ }),
   ).toBeVisible()

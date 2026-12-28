@@ -6,7 +6,6 @@ import { PageHeader } from '@/components/ui/PageHeader'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { Select } from '@/components/ui/Select'
 import { deleteAllData } from '@/db/backup'
-import type { ThemePref } from '@/db/schema'
 import { updateSettings, useSettings } from '@/db/settings'
 import { setDeload } from '@/db/plan'
 import { confirm, toast } from '@/stores/ui'
@@ -14,12 +13,6 @@ import { BackupGroup } from './BackupGroup'
 import { PreV2Group } from './PreV2Group'
 import { SampleDataGroup } from './SampleDataGroup'
 import { SupplementsEditor } from './SupplementsEditor'
-
-const THEMES: Array<{ value: ThemePref; label: string }> = [
-  { value: 'auto', label: 'Automático' },
-  { value: 'light', label: 'Claro' },
-  { value: 'dark', label: 'Oscuro' },
-]
 
 const REST_OPTIONS = [30, 45, 60, 75, 90, 105, 120, 150, 180, 240, 300]
 const fmtRest = (s: number) =>
@@ -84,16 +77,6 @@ export default function SettingsPage() {
         <Group title="Tu nombre">
           <NameField key={settings.userName} initial={settings.userName} />
         </Group>
-
-        <section>
-          <h3 className="mb-2 text-footnote font-normal text-ink-2">Tema</h3>
-          <SegmentedControl
-            label="Tema"
-            value={settings.theme}
-            options={THEMES}
-            onChange={(theme) => void updateSettings({ theme })}
-          />
-        </section>
 
         <Group
           title="Entreno"

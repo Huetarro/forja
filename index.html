@@ -24,13 +24,6 @@
       )
         document.documentElement.classList.add('apple')
     </script>
-    <script>
-      // Aplica el tema antes de pintar para evitar parpadeo
-      try {
-        var t = localStorage.getItem('forja-theme')
-        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
-      } catch (e) {}
-    </script>
   </head>
   <body>
     <div id="root"></div>

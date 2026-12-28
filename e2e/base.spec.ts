@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { onboard } from './helpers'
 
+/** El título del calendario es el mes: «Diciembre». */
+const MES = new RegExp(`^${new Date().toLocaleDateString('es', { month: 'long' })}$`, 'i')
+
 test('primer uso: instalación, bienvenida y pestañas', async ({ page }) => {
   await page.goto('./')
   await expect(page.getByRole('heading', { name: 'Instala Forja en tu iPhone' })).toBeVisible()
@@ -8,7 +11,7 @@ test('primer uso: instalación, bienvenida y pestañas', async ({ page }) => {
 
   const nav = page.getByRole('navigation', { name: 'Navegación principal' })
   for (const [tab, title] of [
-    ['Calendario', 'Calendario'],
+    ['Calendario', MES],
     ['Estadísticas', 'Estadísticas'],
     ['Running', 'Running'],
     ['Ajustes', 'Ajustes'],
@@ -19,14 +22,17 @@ test('primer uso: instalación, bienvenida y pestañas', async ({ page }) => {
   }
 })
 
-test('el nombre y el tema se guardan tras recargar', async ({ page }) => {
+test('siempre en oscuro, también con el móvil en claro', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' })
   await onboard(page)
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(0, 0, 0)')
   await page.getByRole('link', { name: 'Ajustes' }).click()
-  await page.getByRole('radio', { name: 'Oscuro' }).click()
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   await page.reload()
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   await expect(page.getByRole('heading', { name: 'Ajustes' })).toBeVisible()
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(0, 0, 0)')
+  // El nombre sigue guardado
+  await page.getByRole('link', { name: 'Inicio' }).click()
+  await expect(page.getByRole('heading', { name: 'Hola, Dani' })).toBeVisible()
 })
 
 test('manifest y service worker', async ({ page, request }) => {

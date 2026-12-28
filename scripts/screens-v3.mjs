@@ -1,5 +1,5 @@
-// Ronda de capturas del rediseño: todas las pantallas a 390×844, claro y oscuro, más una hoja
-// de contactos por tema en screens/. Requiere `npm run preview`.
+// Ronda de capturas del rediseño: todas las pantallas a 390×844, más una hoja
+// de contactos en screens/. Requiere `npm run preview`.
 import { chromium } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 import sharp from 'sharp'
@@ -127,4 +127,5 @@ async function sheet(scheme) {
     .toFile(`screens/v3-${scheme}.png`)
   console.log(scheme, names.length)
 }
-await Promise.all(['light', 'dark'].map(sheet))
+// La app va siempre en oscuro: se captura con el móvil en claro para comprobarlo
+await sheet('light')

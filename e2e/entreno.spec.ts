@@ -19,6 +19,15 @@ test('entreno completo con dropset, negativa, unilateral y superserie; cierre y 
   await createSampleRoutine(page)
   await page.getByRole('button', { name: 'Empezar entreno' }).click()
   await expect(page.getByRole('timer').first()).toBeVisible()
+  // La serie que toca va en grande; las demás, a tamaño normal
+  await expect(page.getByLabel('Peso serie 1', { exact: true }).first()).toHaveCSS(
+    'font-size',
+    '60px',
+  )
+  await expect(page.getByLabel('Peso serie 2', { exact: true }).first()).toHaveCSS(
+    'font-size',
+    '17px',
+  )
 
   // Press banca: serie 1 normal, serie 2 dropset con una bajada, serie 3 negativa
   const press = section(page, 'Press banca')

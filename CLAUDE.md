@@ -2,7 +2,7 @@
 
 App personal de gimnasio y running para iPhone (PWA instalada desde Safari). Interfaz en español de España. Usuario principal: Dani (no programa). Especificación completa y vinculante: [docs/ESPECIFICACION.md](docs/ESPECIFICACION.md), con los cambios de la v2 en [docs/CAMBIOS-V2.md](docs/CAMBIOS-V2.md) y de la v3 en [docs/CAMBIOS-V3.md](docs/CAMBIOS-V3.md).
 
-**Diseño:** [DESIGN.md](DESIGN.md) es el sistema «Cuaderno» y manda sobre cualquier otra indicación de estilo; sustituye a la sección 3 de la especificación.
+**Diseño:** [DESIGN.md](DESIGN.md) es el sistema «Cuaderno» y manda sobre cualquier otra indicación de estilo; sustituye a la sección 3 de la especificación. **Excepción decidida por Dani (28 dic 2026, idea «Noche»): la app va siempre en oscuro**, sin selector de tema ni modo claro, y los colores vivos de la paleta (tono 3, con tinta `--on-color` encima) llevan las rutinas, el calendario y la pista del entreno. Lo pulsable sigue siendo azul.
 
 ## Stack
 
@@ -18,7 +18,7 @@ Vite + React + TypeScript estricto · Tailwind CSS v4 (tokens de DESIGN.md en `s
 - `npm run test:e2e` — pruebas en navegador a 390×844 (Playwright, arranca `preview`)
 - `npm run check` — comprobación completa antes de publicar (formato, lint, tests, build, e2e); se detiene al primer fallo
 - `npm run icons` — regenera los PNG desde `public/icon.svg`
-- `node scripts/screens.mjs [rutas]` y `node scripts/screens-flow.mjs` — capturas claro/oscuro en `screens/` (con `preview` en marcha)
+- `node scripts/screens.mjs [rutas]` y `node scripts/screens-flow.mjs` — capturas en `screens/` (con `preview` en marcha)
 
 ## Estructura
 
@@ -37,7 +37,7 @@ Vite + React + TypeScript estricto · Tailwind CSS v4 (tokens de DESIGN.md en `s
 ## Gráficas
 
 - Recharts solo en componentes cargados con `React.lazy` (p. ej. `RunCharts.tsx`); piezas comunes en `src/components/charts/`.
-- Colores de gráfica: tokens `--chart-run` y `--chart-gym` (validados con la skill dataviz en claro y oscuro). Un solo eje, sin leyenda si hay una serie, tooltip siempre y tabla `sr-only`.
+- Colores de gráfica: tokens `--chart-run` y `--chart-gym` (validados con la skill dataviz en oscuro). Un solo eje, sin leyenda si hay una serie, tooltip siempre y tabla `sr-only`.
 
 ## Convenciones
 
@@ -69,5 +69,6 @@ Vite + React + TypeScript estricto · Tailwind CSS v4 (tokens de DESIGN.md en `s
 - v3 (CAMBIOS-V3): terminada. Versión 3.0.0: arreglo del teclado, sin RIR, cardio y rediseño «Cuaderno».
 - v3.1.0 (13 dic 2026): fotos (galería con todas en Estadísticas › Cuerpo, visor a pantalla completa `components/ui/PhotoViewer.tsx` con pellizco, doble toque y deslizar; cada foto se guarda por separado y, si no se puede comprimir, se guarda la original); serie anterior y «Sube peso» de la misma rutina (`domain/sameRoutine.ts`, si no hay, de cualquiera); «Aductor en máquina» en libras (cambio de un solo uso `applyAdductorLb`, `settings.adductorLbAt`); CSP en el HTML publicado (plugin `forja-csp` de `vite.config.ts`: si se añade un script en línea o un recurso externo, revisarla).
 - v3.2.0 (28 dic 2026): cabeceras fijas por debajo de la franja del reloj del iPhone (`env(safe-area-inset-top)`; toda barra `sticky`/`fixed` arriba debe contarla, lo comprueba `e2e/iphone.spec.ts`); `BottomSheet` se ajusta a la zona visible con el teclado abierto (`lib/useFitVisibleViewport.ts`) y admite `footer` con el botón principal siempre a la vista; `DayLog.sport` (opcional, sin índice, no cambia la versión de Dexie): deporte marcado a mano en la hoja del día, cuenta en calendario, mapa de calor y racha, excluye el descanso; «Curl predicador de Decathlon» separado del de entre semana (cambio de un solo uso `db/predicadorDecathlon.ts`, `settings.predicadorDecathlonAt`); repaso de DESIGN.md: listas con `.lista` (radio 14, filas de 56, separador tras el icono) y zonas táctiles de 44 px con `.toque`.
+- v4.0.0 (28 dic 2026): rediseño «Noche». Inicio abre con los últimos 7 días en barras de color (`inicio/WeekHero.tsx`); en el entreno la serie que toca va en grande (`domain/currentSet.ts` decide cuál; `SetRow` con `current`: **mismo árbol de elementos en los dos tamaños, solo cambian clases y `order`**, para no remontar campos ni cerrar el teclado); el calendario rellena cada día con el color de lo hecho y añade el reparto del mes (`calendario/MonthSplit.tsx`). `settings.theme` se conserva en los datos sin uso, por las copias antiguas.
 
 Formato de copia: `src/domain/backup.ts` (`BACKUP_VERSION` = 3, acepta 1 y 2); si cambia el esquema de Dexie, subir la versión de copia y aceptar las anteriores al importar.

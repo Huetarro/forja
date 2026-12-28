@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Archive, Dumbbell, FolderOpen, Footprints, Plus, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
-import { PageHeader } from '@/components/ui/PageHeader'
 import {
   useLastWorkoutDates,
   usePrograms,
@@ -21,7 +20,7 @@ import { ActiveWorkoutCard } from './ActiveWorkoutCard'
 import { BackupWarning } from './BackupWarning'
 import { TodayChecks } from './TodayChecks'
 import { BodyWeightCard } from './BodyWeightCard'
-import { WeekCard } from './WeekCard'
+import { WeekHero } from './WeekHero'
 import { useActiveWorkout } from '@/db/workouts'
 import { RoutineList } from './RoutineList'
 
@@ -52,13 +51,17 @@ export default function HomePage() {
 
   return (
     <>
-      <PageHeader
-        subtitle={capitalize(longDate(todayLocal()))}
-        title={`Hola, ${settings?.userName ?? ''}`}
-      />
+      <header className="flex items-baseline justify-between gap-3 pt-3 pb-5">
+        <h1 className="truncate text-body font-semibold">Hola, {settings?.userName ?? ''}</h1>
+        <span className="shrink-0 text-footnote text-ink-2">
+          {capitalize(longDate(todayLocal()))}
+        </span>
+      </header>
 
       {loaded && (
-        <div className="space-y-7">
+        <div className="space-y-6">
+          <WeekHero />
+
           {active && <ActiveWorkoutCard workout={active} />}
 
           {!active && showToday && (
@@ -70,10 +73,6 @@ export default function HomePage() {
           )}
 
           <DeloadCard />
-
-          <BodyWeightCard />
-          <WeekCard />
-          <TodayChecks />
 
           {visibleRoutines.length === 0 ? (
             <EmptyState
@@ -90,6 +89,9 @@ export default function HomePage() {
               lastDates={lastDates}
             />
           )}
+
+          <BodyWeightCard />
+          <TodayChecks />
 
           <BackupWarning />
 

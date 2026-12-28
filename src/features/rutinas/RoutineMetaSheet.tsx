@@ -132,7 +132,7 @@ function RoutineMetaForm({ routine, onClose, onCreated, defaultProgramId }: Omit
               aria-label={`Color ${c}`}
               onClick={() => setColor(c)}
               className={cn(
-                'grid aspect-square place-items-center rounded-full text-white transition-transform',
+                'grid aspect-square place-items-center rounded-full text-on-color transition-transform',
                 color === c && 'scale-110 ring-2 ring-ink ring-offset-2 ring-offset-card',
               )}
               style={{ background: routineColor(c) }}
@@ -160,7 +160,7 @@ function RoutineMetaForm({ routine, onClose, onCreated, defaultProgramId }: Omit
               onClick={() => setIcon(key)}
               className={cn(
                 'grid aspect-square place-items-center rounded-md transition-colors',
-                icon === key ? 'text-white' : 'bg-fill text-ink-2',
+                icon === key ? 'text-on-color' : 'bg-fill text-ink-2',
               )}
               style={icon === key ? { background: routineColor(color) } : undefined}
             >

@@ -235,6 +235,7 @@ export interface Settings {
   /** siempre 'app' */
   id: 'app'
   userName: string
+  /** sin uso desde la v4 (la app va siempre en oscuro); se conserva por las copias antiguas */
   theme: ThemePref
   defaultUnit: WeightUnit
   restTimer: { visible: boolean; seconds: number }

@@ -21,7 +21,7 @@ export function TodayCard({
   if (plan?.kind === 'descanso')
     return (
       <Shell>
-        <div className="mt-2 flex items-center gap-3">
+        <div className="flex items-center gap-3">
           <Icon>
             <Coffee size={22} aria-hidden />
           </Icon>
@@ -31,7 +31,7 @@ export function TodayCard({
     )
   return (
     <Shell>
-      <Link to="/ajustes/plan" className="mt-2 flex items-center gap-3">
+      <Link to="/ajustes/plan" className="flex items-center gap-3">
         <Icon>
           <CalendarDays size={22} aria-hidden />
         </Icon>
@@ -48,8 +48,7 @@ export function TodayCard({
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <section className="rounded-card bg-card p-4" aria-label="Te toca hoy">
-      <h2 className="text-body font-semibold">Te toca hoy</h2>
+    <section className="rounded-card bg-card p-5" aria-label="Te toca hoy">
       {children}
     </section>
   )
@@ -67,12 +66,12 @@ function RunDayCard({ label, runType }: { label: string; runType: RunType }) {
   const typeLabel = RUN_TYPES.find((t) => t.value === runType)?.label ?? 'Carrera'
   return (
     <Shell>
-      <div className="mt-2 flex items-center gap-3">
-        <span className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-chart-run text-white">
+      <div className="flex items-center gap-3">
+        <span className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-chart-run text-on-color">
           <Footprints size={24} aria-hidden />
         </span>
         <span className="min-w-0">
-          <span className="block truncate text-title2 font-bold tracking-tight">{label}</span>
+          <span className="block font-display text-title1 font-bold tracking-tight">{label}</span>
           <span className="block text-footnote text-ink-2">{typeLabel}</span>
         </span>
       </div>
@@ -98,16 +97,16 @@ export function NextRoutineCard({
   const start = useStartWorkout()
   return (
     <Shell>
-      <Link to={`/rutinas/${routine.id}`} className="mt-2 flex items-center gap-3">
-        <RoutineBadge color={routine.color} icon={routine.icon} size={48} />
+      <Link to={`/rutinas/${routine.id}`} className="flex items-center justify-between gap-4">
         <span className="min-w-0">
-          <span className="block truncate text-title2 font-bold tracking-tight">
+          <span className="block font-display text-large font-bold tracking-tight text-balance">
             {routine.name}
           </span>
           <span className="tnum block text-footnote text-ink-2">
             {exerciseCount} {exerciseCount === 1 ? 'ejercicio' : 'ejercicios'}
           </span>
         </span>
+        <RoutineBadge color={routine.color} icon={routine.icon} size={56} />
       </Link>
       <button
         type="button"

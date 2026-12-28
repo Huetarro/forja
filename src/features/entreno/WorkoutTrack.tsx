@@ -1,10 +1,13 @@
 import type { WorkoutExercise, WorkoutSet } from '@/db/schema'
 import { isEffective } from '@/domain/setTypes'
 
-/** Grises alternos por ejercicio, para ver dónde acaba cada uno. */
-const TONES = ['var(--tono-1)', 'var(--tono-4)']
+/** El color de la rutina, alternando intensidad por ejercicio para ver dónde acaba cada uno. */
+const TONES = [
+  'var(--rutina, var(--tono-1))',
+  'color-mix(in srgb, var(--rutina, var(--tono-1)) 78%, var(--bg))',
+]
 
-/** La pista del entreno: una casilla por serie, en su sitio. Hecha en gris; pendiente, hueco. */
+/** La pista del entreno: una casilla por serie, en su sitio. Hecha, con el color de la rutina; la siguiente, en blanco; pendiente, hueco. */
 export function WorkoutTrack({
   exercises,
   sets,
@@ -18,6 +21,7 @@ export function WorkoutTrack({
       .map((s) => ({ id: s.id, done: s.completed, tone: TONES[i % TONES.length] })),
   )
   if (cells.length === 0) return null
+  const next = cells.findIndex((c) => !c.done)
   const done = cells.filter((c) => c.done).length
   return (
     <div className="mt-2 flex items-center gap-2.5">
@@ -26,10 +30,14 @@ export function WorkoutTrack({
         role="img"
         aria-label={`${done} de ${cells.length} series hechas`}
       >
-        {cells.map((c) => (
+        {cells.map((c, i) => (
           <span
             key={c.id}
-            style={c.done ? ({ '--tono': c.tone } as React.CSSProperties) : undefined}
+            style={
+              c.done || i === next
+                ? ({ '--tono': c.done ? c.tone : 'var(--ink)' } as React.CSSProperties)
+                : undefined
+            }
           />
         ))}
       </div>

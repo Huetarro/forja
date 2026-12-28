@@ -15,6 +15,7 @@ import {
   useHistoryFor,
   type WorkoutBundle,
 } from '@/db/workouts'
+import { currentSetId } from '@/domain/currentSet'
 import { moveItem } from '@/domain/ordering'
 import { RECORD_LABEL, type RecordKind } from '@/domain/records'
 import { RIR_NOTE } from '@/domain/techniques'
@@ -47,9 +48,20 @@ export function WorkoutExercises({ bundle, exercises, mode }: Props) {
   const [picking, setPicking] = useState(false)
   const [sorting, setSorting] = useState(false)
   const [celebrate, setCelebrate] = useState(0)
+  // Último ejercicio apuntado: la serie en grande se queda en él
+  const [lastDone, setLastDone] = useState<string | null>(null)
   const items = bundle.exercises
 
   if (!history) return null
+
+  const current =
+    mode === 'live'
+      ? currentSetId(
+          items,
+          items.flatMap((we) => bundle.sets.filter((s) => s.workoutExerciseId === we.id)),
+          lastDone,
+        )
+      : null
 
   const onSetCompleted = (
     set: WorkoutSet,
@@ -59,6 +71,7 @@ export function WorkoutExercises({ bundle, exercises, mode }: Props) {
     exercise?: Exercise,
   ) => {
     if (mode !== 'live') return
+    setLastDone(we.id)
     if (records.length) {
       setCelebrate((c) => c + 1)
       toast(`Récord: ${records.map((r) => RECORD_LABEL[r]).join(' · ')}`)
@@ -108,6 +121,7 @@ export function WorkoutExercises({ bundle, exercises, mode }: Props) {
               we={we}
               exercise={ex}
               sets={bundle.sets.filter((s) => s.workoutExerciseId === we.id)}
+              currentSetId={current}
               history={history.get(we.exerciseId) ?? []}
               position={supersetPosition(items, i)}
               deload={bundle.workout.deload === true}

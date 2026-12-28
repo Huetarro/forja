@@ -52,7 +52,7 @@ export default function WeekPlanPage() {
       <PageHeader title="Plan semanal" />
       <div className="space-y-6">
         <LoadPlanGroup />
-        <Group footer="“Te toca hoy” en Inicio usa el día de la semana.">
+        <Group footer="La rutina destacada en Inicio es la del día de la semana.">
           {WEEKDAYS.map((d) => (
             <DayRow key={d} day={d} plan={plan[d]} routines={routines} />
           ))}

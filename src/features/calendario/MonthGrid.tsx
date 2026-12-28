@@ -3,7 +3,7 @@ import type { RangeData } from '@/db/days'
 import type { GridDay } from '@/domain/calendar'
 import { cn } from '@/lib/cn'
 import { routineColor } from '@/lib/routineStyle'
-import { marksFor } from './dayMarks'
+import { marksFor, type DayMarks } from './dayMarks'
 
 const WEEKDAYS = ['L', 'M', 'X', 'J', 'V', 'S', 'D']
 const WEEKDAY_NAMES = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
@@ -16,14 +16,24 @@ interface Props {
   onSwipe: (dir: 1 | -1) => void
 }
 
+/** Color del día: el de lo que se hizo; con dos actividades, mitad y mitad. */
+function dayFill(m: DayMarks): string | undefined {
+  const colors = [...m.gymColors.map(routineColor), ...(m.runs > 0 ? ['var(--run)'] : [])]
+  const [a, b] = colors
+  if (a && b) return `linear-gradient(90deg, ${a} 50%, ${b} 50%)`
+  if (a) return a
+  if (m.sport) return 'var(--sport)'
+  return m.rest ? 'var(--rest)' : undefined
+}
+
 /** Cuadrícula mensual (lunes primero). Desliza a los lados para cambiar de mes. */
 export function MonthGrid({ weeks, data, today, onDay, onSwipe }: Props) {
   const reduce = useReducedMotion()
   return (
-    <div className="rounded-card bg-card px-2 pt-2 pb-3">
+    <div className="-mx-1">
       <div className="grid grid-cols-7 pb-1" aria-hidden>
         {WEEKDAYS.map((d) => (
-          <span key={d} className="text-center text-caption font-semibold text-ink-2">
+          <span key={d} className="text-center text-footnote text-ink-2">
             {d}
           </span>
         ))}
@@ -46,6 +56,7 @@ export function MonthGrid({ weeks, data, today, onDay, onSwipe }: Props) {
             {week.map((d, i) => {
               const m = marksFor(data, d.date)
               const isToday = d.date === today
+              const fill = dayFill(m)
               const dayNum = Number(d.date.slice(8))
               const label = [
                 `${WEEKDAY_NAMES[i]} ${dayNum}`,
@@ -67,31 +78,24 @@ export function MonthGrid({ weeks, data, today, onDay, onSwipe }: Props) {
                   onClick={() => onDay(d.date)}
                   aria-label={label}
                   className={cn(
-                    'flex min-h-[58px] flex-col items-center gap-[3px] rounded-md pt-1 active:bg-fill',
+                    'flex min-h-[56px] flex-col items-center gap-[4px] rounded-md pt-1 active:bg-fill',
                     !d.inMonth && 'opacity-35',
                   )}
                 >
                   <span
                     className={cn(
-                      'tnum grid size-7 place-items-center rounded-full text-subhead',
-                      isToday ? 'bg-accent font-bold text-on-accent' : 'font-normal',
+                      'tnum grid size-10 place-items-center rounded-full text-body',
+                      fill ? 'font-semibold' : 'font-normal',
+                      fill && !m.rest && 'text-on-color',
+                      !fill && (d.date > today ? 'text-ink-2' : 'text-ink'),
+                      isToday &&
+                        (fill
+                          ? 'ring-2 ring-accent-ink ring-offset-2 ring-offset-bg'
+                          : 'font-semibold text-accent-ink ring-2 ring-accent-ink ring-inset'),
                     )}
+                    style={fill ? { background: fill } : undefined}
                   >
                     {dayNum}
-                  </span>
-                  <span className="flex h-1 gap-[2px]" aria-hidden>
-                    {m.gymColors.slice(0, 2).map((c, k) => (
-                      <span
-                        key={k}
-                        className="h-1 w-3 rounded-full"
-                        style={{ background: routineColor(c) }}
-                      />
-                    ))}
-                    {m.runs > 0 && <span className="h-1 w-3 rounded-full bg-run" />}
-                    {m.sport && <span className="h-1 w-3 rounded-full bg-sport" />}
-                    {m.rest && !m.sport && m.workouts === 0 && m.runs === 0 && (
-                      <span className="h-1 w-3 rounded-full bg-rest" />
-                    )}
                   </span>
                   <span className="flex h-1.5 gap-[3px]" aria-hidden>
                     {m.cardio && <span className="size-1.5 rounded-full bg-cardio" />}
@@ -111,13 +115,9 @@ export function MonthGrid({ weeks, data, today, onDay, onSwipe }: Props) {
 /** Leyenda del calendario. */
 export function CalendarLegend() {
   const items = [
-    {
-      el: <span className="h-1 w-4 rounded-full bg-chart-gym" />,
-      label: 'Gimnasio (color de la rutina)',
-    },
-    { el: <span className="h-1 w-4 rounded-full bg-run" />, label: 'Running' },
-    { el: <span className="h-1 w-4 rounded-full bg-sport" />, label: 'Otro deporte' },
-    { el: <span className="h-1 w-4 rounded-full bg-rest" />, label: 'Descanso' },
+    { el: <span className="size-3 rounded-full bg-run" />, label: 'Running' },
+    { el: <span className="size-3 rounded-full bg-sport" />, label: 'Otro deporte' },
+    { el: <span className="size-3 rounded-full bg-rest" />, label: 'Descanso' },
     { el: <span className="size-1.5 rounded-full bg-cardio" />, label: 'Cardio' },
     { el: <span className="size-1.5 rounded-full bg-success" />, label: 'Suplementos completos' },
     { el: <span className="size-1.5 rounded-full bg-warm" />, label: 'Alimentación bien' },

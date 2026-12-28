@@ -26,6 +26,9 @@ interface Props {
   metric: ExerciseMetric
   onCompleted: (set: WorkoutSet) => void
   onDelete: (set: WorkoutSet) => void
+  /** la serie que toca: kg y reps en grande y botón a lo ancho */
+  current: boolean
+  unit: string
 }
 
 /** Una fila de serie: tipo · anterior · kg · reps · check. Desliza a la izquierda para borrar. */
@@ -38,6 +41,8 @@ export function SetRow({
   metric,
   onCompleted,
   onDelete,
+  current,
+  unit,
 }: Props) {
   const reduce = useReducedMotion()
   const [dragging, setDragging] = useState(false)
@@ -86,7 +91,12 @@ export function SetRow({
   const repsName = metric === 'segundos' ? 'Segundos' : 'Reps'
 
   return (
-    <div className="relative overflow-hidden">
+    <div
+      className={cn(
+        'relative shrink-0 overflow-hidden',
+        current ? 'order-first mb-2' : 'border-t border-sep',
+      )}
+    >
       {/* Fondo rojo al deslizar */}
       <div
         className={cn(
@@ -110,14 +120,15 @@ export function SetRow({
         }}
         className={cn('relative touch-pan-y bg-card')}
       >
-        <span
-          aria-hidden
+        {/* Mismos elementos en los dos tamaños: solo cambia la rejilla, así ningún campo se vuelve a montar */}
+        <div
           className={cn(
-            'pointer-events-none absolute inset-0 bg-success-soft transition-opacity duration-200',
-            done ? 'opacity-100' : 'opacity-0',
+            'relative grid items-center',
+            current
+              ? 'grid-cols-[38px_minmax(0,1fr)_minmax(0,1fr)_38px] gap-2.5 px-4 py-2'
+              : 'grid-cols-[38px_minmax(0,1fr)_68px_54px_44px] gap-1.5 px-3 py-1.5',
           )}
-        />
-        <div className="relative grid grid-cols-[38px_minmax(0,1fr)_68px_54px_44px] items-center gap-1.5 px-3 py-1.5">
+        >
           <button
             type="button"
             onClick={() => void setSetType(set, nextSetType(set.type))}
@@ -131,47 +142,61 @@ export function SetRow({
             {set.type === 'normal' ? number : SET_TYPE_SHORT[set.type]}
           </button>
 
-          <div className="min-w-0 leading-tight">
+          <div className={cn('min-w-0 leading-tight', current && 'col-span-3')}>
             {sideLabel && <div className="text-caption font-semibold text-ink-2">{sideLabel}</div>}
             <div className="tnum flex items-center gap-1 truncate text-footnote text-ink-2">
-              {prevText}
+              {!current
+                ? prevText
+                : prevText === '—'
+                  ? 'Sin dato anterior'
+                  : `La última vez, ${prevText}`}
               {isRecord && <Trophy size={13} className="shrink-0 text-ink-2" aria-label="Récord" />}
             </div>
           </div>
 
-          <NumberField
-            decimal
-            label={`Peso serie ${number}${sideLabel ? ` ${sideLabel}` : ''}${noLoad ? ' (opcional)' : ''}`}
-            value={noLoad && set.weight === 0 ? null : set.weight}
-            placeholder={noLoad ? null : (prev?.weight ?? null)}
-            invalid={missing === 'weight'}
-            onCommit={(weight) => {
-              typed.current.weight = weight
-              setMissing(null)
-              void updateSet(set.id, { weight })
-            }}
-          />
-          <NumberField
-            label={`${repsName} serie ${number}${sideLabel ? ` ${sideLabel}` : ''}`}
-            value={set.reps}
-            placeholder={prev?.reps ?? null}
-            invalid={missing === 'reps'}
-            onCommit={(reps) => {
-              typed.current.reps = reps
-              setMissing(null)
-              void updateSet(set.id, { reps })
-            }}
-          />
+          <div className={cn('min-w-0', current && BIG_BOX)}>
+            <NumberField
+              decimal
+              big={current}
+              label={`Peso serie ${number}${sideLabel ? ` ${sideLabel}` : ''}${noLoad ? ' (opcional)' : ''}`}
+              value={noLoad && set.weight === 0 ? null : set.weight}
+              placeholder={noLoad ? null : (prev?.weight ?? null)}
+              invalid={missing === 'weight'}
+              onCommit={(weight) => {
+                typed.current.weight = weight
+                setMissing(null)
+                void updateSet(set.id, { weight })
+              }}
+            />
+            {current && <BigUnit>{unit}</BigUnit>}
+          </div>
+          <div className={cn('min-w-0', current && BIG_BOX)}>
+            <NumberField
+              big={current}
+              label={`${repsName} serie ${number}${sideLabel ? ` ${sideLabel}` : ''}`}
+              value={set.reps}
+              placeholder={prev?.reps ?? null}
+              invalid={missing === 'reps'}
+              onCommit={(reps) => {
+                typed.current.reps = reps
+                setMissing(null)
+                void updateSet(set.id, { reps })
+              }}
+            />
+            {current && <BigUnit>{metric === 'segundos' ? 'segundos' : 'reps'}</BigUnit>}
+          </div>
 
           <motion.button
             type="button"
             onClick={() => void toggleDone()}
-            whileTap={reduce ? undefined : { scale: 0.85 }}
+            whileTap={reduce ? undefined : { scale: current ? 0.97 : 0.92 }}
             aria-label={done ? 'Serie hecha. Toca para desmarcar' : 'Marcar serie como hecha'}
             aria-pressed={done}
             className={cn(
-              'grid size-11 place-items-center rounded-full transition-colors duration-200',
-              done ? 'bg-success text-white' : 'bg-fill text-ink-2',
+              'flex items-center justify-center gap-2 rounded-full text-body transition-colors duration-200',
+              current ? 'col-span-4 h-13 bg-accent text-on-accent' : 'size-11',
+              !current &&
+                (done ? 'bg-[var(--rutina,var(--ok))] text-on-color' : 'bg-fill text-ink-2'),
             )}
           >
             <motion.span
@@ -182,6 +207,7 @@ export function SetRow({
             >
               <Check size={22} />
             </motion.span>
+            {current && 'Serie hecha'}
           </motion.button>
         </div>
 
@@ -194,6 +220,16 @@ export function SetRow({
         </AnimatePresence>
       </motion.div>
     </div>
+  )
+}
+
+const BIG_BOX = 'col-span-2 rounded-card bg-raised pt-2 pb-3 text-center'
+
+function BigUnit({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="block text-footnote text-ink-2" aria-hidden>
+      {children}
+    </span>
   )
 }
 

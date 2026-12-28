@@ -2,134 +2,14 @@
  * Forja — sistema de diseño «Cuaderno» (ver DESIGN.md). ÚNICO sitio con colores, radios,
  * espaciados y tipografía. La interfaz es gris y azul; el color de los contenidos sale de
  * la paleta 10 × 6 de DESIGN.md.
+ * Desde la v4 la app va siempre en oscuro (decisión de Dani, 28 dic 2026: idea «Noche»).
  */
 @import 'tailwindcss';
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   --font: 'Inter Variable', 'Inter', 'Segoe UI', system-ui, sans-serif;
   --font-title: var(--font);
-  --bg: #f5f5f7;
-  --surface: #ffffff;
-  --tray: #e8e8ed;
-  --raised: #ffffff;
-  --fill: rgba(118, 118, 128, 0.12);
-  --fill-2: rgba(118, 118, 128, 0.2);
-  --line: rgba(0, 0, 0, 0.08);
-  --ink: #1d1d1f;
-  --ink-2: #6e6e73;
-  --btn: #0066cc;
-  --on-btn: #ffffff;
-  --accent: #0066cc;
-  --accent-soft: rgba(0, 113, 227, 0.12);
-  --focus: #0071e3;
-  --sel: rgba(0, 113, 227, 0.22);
-  --ok: #1d8a3b;
-  --ok-soft: rgba(29, 138, 59, 0.1);
-  --danger: #d70015;
-  --danger-soft: rgba(215, 0, 21, 0.08);
-  --run: #097974;
-  --run-soft: rgba(9, 121, 116, 0.14);
-  --cardio: #dc514d;
-  --sport: #d06203;
-  --rest: #83868e;
-  --warm: #896105;
-  --warm-soft: rgba(174, 124, 6, 0.16);
-  --neg: #8349ae;
-  --neg-soft: rgba(163, 99, 214, 0.16);
-  --rp: #a93772;
-  --rp-soft: rgba(209, 80, 145, 0.16);
-  --chart-run: #009a94;
-  --chart-gym: #575ac2;
-  --thumb: #ffffff;
-  --bar: rgba(245, 245, 247, 0.8);
-  --velo: rgba(0, 0, 0, 0.3);
-  --sombra-pop:
-    0 12px 32px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
-  --tono-1: #1d1d1f;
-  --tono-2: #3a3a3c;
-  --tono-3: #4f4f53;
-  --tono-4: #6e6e73;
-  --tono-5: #8e8e93;
-  --tono-6: #aeaeb2;
-  --surface-2: #fafafc;
-  --line-2: rgba(0, 0, 0, 0.16);
-  --btn-hover: #0077ed;
-  --hud: rgba(255, 255, 255, 0.9);
-  --sheet-well: #f5f5f7;
-  --sombra-lift: 0 18px 40px rgba(0, 0, 0, 0.18), 0 3px 10px rgba(0, 0, 0, 0.08);
-  --tono-7: #c7c7cc;
-  --tono-8: #dcdce1;
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lista: 14px;
-  --r-lg: 18px;
-  --r-bandeja: 22px;
-  --gutter: 24px;
-  --ease: cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-:root.apple {
-  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
-  --font-title: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --bg: #000000;
-    --surface: #1c1c1e;
-    --tray: #141416;
-    --raised: #2c2c2e;
-    --fill: rgba(118, 118, 128, 0.24);
-    --fill-2: rgba(118, 118, 128, 0.36);
-    --line: rgba(255, 255, 255, 0.1);
-    --ink: #f5f5f7;
-    --ink-2: #98989d;
-    --btn: #0071e3;
-    --accent: #2997ff;
-    --accent-soft: rgba(10, 132, 255, 0.24);
-    --focus: #0a84ff;
-    --sel: rgba(10, 132, 255, 0.4);
-    --ok: #30d158;
-    --ok-soft: rgba(48, 209, 88, 0.16);
-    --danger: #ff453a;
-    --danger-soft: rgba(255, 69, 58, 0.16);
-    --run: #0cbdb6;
-    --run-soft: rgba(12, 189, 182, 0.2);
-    --cardio: #f67972;
-    --sport: #f08440;
-    --warm: #ebbc69;
-    --warm-soft: rgba(235, 188, 105, 0.2);
-    --neg: #c088ef;
-    --neg-soft: rgba(192, 136, 239, 0.22);
-    --rp: #ec78af;
-    --rp-soft: rgba(236, 120, 175, 0.2);
-    --chart-run: #009a94;
-    --chart-gym: #7076ec;
-    --thumb: #636366;
-    --bar: rgba(22, 22, 23, 0.8);
-    --velo: rgba(0, 0, 0, 0.6);
-    --sombra-pop: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
-    --tono-1: #f5f5f7;
-    --tono-2: #d1d1d6;
-    --tono-3: #aeaeb2;
-    --tono-4: #8e8e93;
-    --tono-5: #6e6e73;
-    --tono-6: #545458;
-    --surface-2: #232325;
-    --line-2: rgba(255, 255, 255, 0.2);
-    --btn-hover: #0a84ff;
-    --hud: rgba(44, 44, 46, 0.92);
-    --sheet-well: #1c1c1e;
-    --sombra-lift: 0 18px 40px rgba(0, 0, 0, 0.7), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
-    --tono-7: #3a3a3c;
-    --tono-8: #2c2c2e;
-  }
-}
-
-:root[data-theme='dark'] {
-  color-scheme: dark;
   --bg: #000000;
   --surface: #1c1c1e;
   --tray: #141416;
@@ -140,6 +20,7 @@
   --ink: #f5f5f7;
   --ink-2: #98989d;
   --btn: #0071e3;
+  --on-btn: #ffffff;
   --accent: #2997ff;
   --accent-soft: rgba(10, 132, 255, 0.24);
   --focus: #0a84ff;
@@ -151,15 +32,16 @@
   --run: #0cbdb6;
   --run-soft: rgba(12, 189, 182, 0.2);
   --cardio: #f67972;
-  --sport: #f08440;
+  --sport: #d1d1d6;
+  --rest: #545458;
   --warm: #ebbc69;
   --warm-soft: rgba(235, 188, 105, 0.2);
   --neg: #c088ef;
   --neg-soft: rgba(192, 136, 239, 0.22);
   --rp: #ec78af;
   --rp-soft: rgba(236, 120, 175, 0.2);
-  --chart-run: #009a94;
-  --chart-gym: #7076ec;
+  --chart-run: #0cbdb6;
+  --chart-gym: #9099ff;
   --thumb: #636366;
   --bar: rgba(22, 22, 23, 0.8);
   --velo: rgba(0, 0, 0, 0.6);
@@ -178,6 +60,20 @@
   --sombra-lift: 0 18px 40px rgba(0, 0, 0, 0.7), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
   --tono-7: #3a3a3c;
   --tono-8: #2c2c2e;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lista: 14px;
+  --r-lg: 18px;
+  --r-bandeja: 22px;
+  --gutter: 24px;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Tinta sobre los colores vivos de rutinas y actividad (tono 3) */
+  --on-color: #1d1d1f;
+}
+
+:root.apple {
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  --font-title: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
 }
 
 /* Tokens de Tailwind ------------------------------------------------------ */
@@ -208,6 +104,7 @@
   --color-run-soft: var(--run-soft);
   --color-cardio: var(--cardio);
   --color-sport: var(--sport);
+  --color-on-color: var(--on-color);
   --color-rest: var(--rest);
   --color-warm: var(--warm);
   --color-warm-soft: var(--warm-soft);
@@ -242,15 +139,17 @@
   --text-title2--line-height: 1.5625rem;
   --text-title1: 1.75rem;
   --text-title1--line-height: 2.125rem;
-  --text-large: 2rem;
-  --text-large--line-height: 2.2rem;
+  --text-cifra: 1.5rem;
+  --text-cifra--line-height: 1.8rem;
+  --text-large: 2.5rem;
+  --text-large--line-height: 2.75rem;
   --text-hero: 3.5rem;
-  --text-hero--line-height: 1;
+  --text-hero--line-height: 1.07;
 
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-card: 18px;
-  --radius-sheet: 18px;
+  --radius-card: 22px;
+  --radius-sheet: 22px;
   --radius-full: 9999px;
 
   --spacing-gutter: 1rem;
@@ -259,16 +158,16 @@
   --ease-ios: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* Rutinas: cada índice guardado apunta a una familia de la paleta, tono 4 (DESIGN.md §5) */
+/* Rutinas: cada índice guardado apunta a una familia de la paleta, tono 3 (DESIGN.md §5), con tinta oscura encima */
 :root {
-  --routine-1: #d06203;
-  --routine-2: #ae7c06;
-  --routine-3: #dc514d;
-  --routine-4: #d15091;
-  --routine-5: #a363d6;
-  --routine-6: #7076ec;
-  --routine-7: #0289ea;
-  --routine-8: #009a94;
-  --routine-9: #2aa03a;
-  --routine-10: #83868e;
+  --routine-1: #f08440;
+  --routine-2: #d59801;
+  --routine-3: #f67972;
+  --routine-4: #ec78af;
+  --routine-5: #c088ef;
+  --routine-6: #9099ff;
+  --routine-7: #51a9ff;
+  --routine-8: #0cbdb6;
+  --routine-9: #5ebd64;
+  --routine-10: #a1a5ac;
 }

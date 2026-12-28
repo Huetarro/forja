@@ -9,7 +9,8 @@ interface Props {
   onCommit: (v: number | null) => void
   decimal?: boolean
   label: string
-  className?: string
+  /** La serie que toca: número grande, sin caja propia */
+  big?: boolean
   disabled?: boolean
   /** Resalta la casilla (falta el dato) */
   invalid?: boolean
@@ -29,7 +30,7 @@ const fmt = (n: number | null | undefined) =>
  * pasa a segundo plano. Admite coma y punto.
  */
 export const NumberField = forwardRef<HTMLInputElement, Props>(function NumberField(
-  { value, placeholder, onCommit, decimal, label, className, disabled, invalid, max },
+  { value, placeholder, onCommit, decimal, label, big, disabled, invalid, max },
   ref,
 ) {
   const [text, setText] = useState(fmt(value))
@@ -83,6 +84,7 @@ export const NumberField = forwardRef<HTMLInputElement, Props>(function NumberFi
       aria-invalid={invalid || undefined}
       value={text}
       placeholder={fmt(placeholder ?? null)}
+      size={1}
       onFocus={(e) => {
         setFocused(true)
         e.target.select()
@@ -110,9 +112,12 @@ export const NumberField = forwardRef<HTMLInputElement, Props>(function NumberFi
         timer.current = setTimeout(flush, SAVE_DELAY_MS)
       }}
       className={cn(
-        'tnum h-10 w-full min-w-0 rounded-md bg-fill text-center text-body font-semibold outline-none placeholder:font-normal placeholder:text-ink-2 focus:ring-2 focus:ring-focus',
+        'tnum w-full min-w-0 text-center font-semibold outline-none placeholder:text-ink-2 focus:ring-2 focus:ring-focus',
+        big
+          ? 'h-[72px] rounded-card bg-transparent font-display! font-semibold! leading-none! tracking-[-0.045em]! placeholder:font-semibold'
+          : 'h-10 rounded-md bg-fill text-body placeholder:font-normal',
+        big && ((text || fmt(placeholder)).length > 4 ? 'text-[44px]!' : 'text-[60px]!'),
         invalid && 'ring-2 ring-danger',
-        className,
       )}
     />
   )

@@ -90,7 +90,7 @@ function DayContent({ date }: { date: LocalDate }) {
                 className="flex min-h-14 items-center gap-3 px-4 active:bg-fill"
               >
                 <span
-                  className="grid size-7 place-items-center rounded-md text-white"
+                  className="grid size-7 place-items-center rounded-md text-on-color"
                   style={{ background: routineColor(range.routineColors.get(w.routineId) ?? 10) }}
                 >
                   <Dumbbell size={15} aria-hidden />
@@ -118,7 +118,7 @@ function DayContent({ date }: { date: LocalDate }) {
               to={`/running/${r.id}`}
               className="flex min-h-14 items-center gap-3 px-4 active:bg-fill"
             >
-              <span className="grid size-7 place-items-center rounded-md bg-run text-white">
+              <span className="grid size-7 place-items-center rounded-md bg-run text-on-color">
                 <Footprints size={15} aria-hidden />
               </span>
               <span className="flex-1 truncate text-body">Carrera</span>

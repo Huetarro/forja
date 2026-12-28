@@ -21,6 +21,7 @@ import { structureChanged } from '@/domain/routineDiff'
 import { activeSeconds, formatClock, isPaused } from '@/domain/timer'
 import { cn } from '@/lib/cn'
 import { unlockAudio } from '@/lib/sound'
+import { routineColor } from '@/lib/routineStyle'
 import { useNow } from '@/lib/useNow'
 import { useRestTimer } from '@/stores/restTimer'
 import { confirm, toast } from '@/stores/ui'
@@ -119,7 +120,12 @@ export default function ActiveWorkoutPage() {
   }
 
   return (
-    <div className="min-h-dvh">
+    <div
+      className="min-h-dvh"
+      style={
+        routine ? ({ '--rutina': routineColor(routine.color) } as React.CSSProperties) : undefined
+      }
+    >
       <WorkoutHeader
         name={workout.deload ? `${workout.routineName} · Descarga` : workout.routineName}
         startedAt={workout.startedAt}
@@ -194,11 +200,11 @@ function WorkoutHeader({
               role="timer"
               aria-label={`Tiempo activo ${formatClock(secs)}${paused ? ', en pausa' : ''}`}
               className={cn(
-                'tnum block font-display text-large font-bold tracking-tight',
+                'tnum block font-display text-[3rem] leading-none font-bold tracking-[-0.045em]',
                 paused && 'text-ink-2',
               )}
             >
-              {formatClock(secs)}
+              {formatClock(secs, true)}
             </span>
             {paused && <span className="text-footnote text-ink-2">En pausa</span>}
           </div>

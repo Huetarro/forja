@@ -11,7 +11,9 @@ const makePng = () =>
 test('rellenar un día del calendario y verlo en Inicio', async ({ page }) => {
   await onboard(page)
   await page.getByRole('link', { name: 'Calendario' }).click()
-  await expect(page.getByRole('heading', { name: 'Calendario' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    new RegExp(`^${new Date().toLocaleDateString('es', { month: 'long' })}$`, 'i'),
+  )
 
   // Abrir el día de hoy (el número resaltado)
   const today = new Date()
